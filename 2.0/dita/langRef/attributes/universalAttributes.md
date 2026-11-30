@@ -6,41 +6,23 @@ author: [OASIS DITA Technical Committee, OASIS DITA Technical Committee]
 
 The universal attribute group collects a set of common attributes that are available on almost every DITA element. The universal attribute group includes all attributes from the ID, localization, and metadata attribute groups, plus the `@class` and `@outputclass` attributes.
 
-**Draft comment:**Kristen J Eberlein 29 December 2021  
-
-
-This is something wrong with the organizational structure of this topic ... Look at it in outline form, and check that the sections, titles, and content all make logical sense with the topic title of "Universal attribute group".
-
-**Draft comment:**robander   
-TO RESOLVE 13 May 2026: Not sure what to change here. Looking at the topic at dita-lang.org, the only thing that really stands out is the heading "Common attribute groups". Maybe we can delete that title, check the remaining content in that section for accuracy, and be done?
-
 ## Attributes included with the universal attributes
 
 The following common attribute groups are referenced in this specification. The universal attributes group includes each attribute from the following groups, along with `@class` and `@outputclass`.
 
 -   **ID attributes**
 
-    This group includes the attributes that enable the naming and referencing of elements: `@conaction`, `@conkeyref`, `@conref`, `@conrefend`, and `@id`.
+    This group includes the attributes that enable the naming and referencing of elements: [`@conaction`](#attr-conaction), [`@conkeyref`](#attr-conkeyref), [`@conref`](#attr-conref), [`@conrefend`](#attr-conrefend), and [`@id`](#attr-id).
 
 -   **Localization attributes**
 
-    This group includes attributes that are related to translation and localization: `@dir`, `@translate`, and `@xml:lang`.
+    This group includes attributes that are related to translation and localization: [`@dir`](#attr-dir), [`@translate`](#attr-translate), and [`@xml:lang`](#attr-xmllang).
 
 -   **Metadata attributes**
 
-    This group includes common metadata attributes: `@base`, `@importance`, `@props`, `@rev`, and `@status`.
+    This group includes common metadata attributes: [`@base`](#attr-base), [`@importance`](#attr-importance), [`@props`](#attr-props), [`@rev`](#attr-rev), and [`@status`](#attr-status).
 
-    The base DITA vocabulary from OASIS includes several specializations of `@props`: `@audience`, `@deliveryTarget`, `@otherprops`, `@platform`, and `@product`. These attributes are defined as attribute-extension domains. By default, they are integrated into all OASIS-provided document-type shells, but they can be made unavailable by implementing custom document-type shells.
-
-    **Draft comment:**Kristen J Eberlein 29 December 2021  
-    
-
-    Why do we provide information about specialization and custom document-type shells here? I think that information could be removed.
-
-    **Draft comment:**robander   
-    TO RESOLVE 13 May 2026: I think because they're all in all of the base shells distributed by oasis? But I don't care, fine with removing this
-
-    On second thought – it's because each of the groups above provides a list / summary of attributes in the group. These 5 are in the metadata group because they are picked up with that attribute group in the gramma files \(via specialization\), and on every element in the base vocabulary. I think it would be inconsistent for this section to group every attribute below \*except\* for those five. There may be a better way to phrase it, but I think they need to be listed
+    The base DITA vocabulary from OASIS includes several specializations of `@props`: [`@audience`](#attr-audience), [`@deliveryTarget`](#attr-deliveryTarget), [`@otherprops`](#attr-otherprops), [`@platform`](#attr-platform), and [`@product`](#attr-product). These attributes are defined as attribute-extension domains. By default, they are integrated into all OASIS-provided document-type shells, but they can be made unavailable by implementing custom document-type shells.
 
 
 ## Universal attribute definitions

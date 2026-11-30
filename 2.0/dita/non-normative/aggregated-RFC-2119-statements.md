@@ -129,7 +129,7 @@ This appendix contains all the normative statements from the DITA 2.0 specificat
 
     It is an error to use `parse="xml"` anywhere other than within `<foreign>` or a specialization thereof.
 
--   **[DITAERR-0300](../langRef/attributes/commonAttributes.md#d3129e1736)**
+-   **[DITAERR-0300](../langRef/attributes/commonAttributes.md#d3129e1765)**
 
     It is an error to use `parse="xml"` anywhere other than within `<foreign>` or a specialization thereof.
 
@@ -196,51 +196,59 @@ This appendix contains all the normative statements from the DITA 2.0 specificat
 
     The available height is implementation dependent, but if feasible, it is suggested to be the page or table cell height or some other reasonable value.
 
--   **[DITAIMP-0130](../langRef/base/hazardsymbol.md#d4217t407)**
+-   **[DITAIMP-0130](../langRef/base/foreign.md#d4494t108)**
+
+    The presentation of each group is implementation dependent.
+
+-   **[DITAIMP-0140](../langRef/base/foreign.md#d4494t142)**
+
+    In the case that both are specified, which one is used is implementation dependent.
+
+-   **[DITAIMP-0150](../langRef/base/hazardsymbol.md#d4217t407)**
 
     The available height is implementation dependent, but if feasible, it is suggested to be the page \(or table cell\) height or some other reasonable value.
 
--   **[DITAIMP-0140](../langRef/ditaval/prop.md#d4558t338)**
+-   **[DITAIMP-0160](../langRef/ditaval/prop.md#d4558t338)**
 
     The order of the tokens for the `@outputclass` attribute that were provided in the DITAVAL document is implementation dependent.
 
--   **[DITAIMP-0150](../langRef/ditaval/prop.md#d4558t457)**
+-   **[DITAIMP-0170](../langRef/ditaval/prop.md#d4558t457)**
 
     How the attribute is preserved and used is implementation dependent.
 
--   **[DITAIMP-0160](../langRef/ditaval/revprop.md#d3137t183)**
+-   **[DITAIMP-0180](../langRef/ditaval/revprop.md#d3137t183)**
 
     Recovery from this error is implementation dependent.
 
--   **[DITAIMP-0170](../langRef/ditaval/revprop.md#d3137t224)**
+-   **[DITAIMP-0190](../langRef/ditaval/revprop.md#d3137t224)**
 
     The order of the tokens for the `@outputclass` attribute that were provided in the DITAVAL document is implementation dependent.
 
--   **[DITAIMP-0180](../langRef/ditaval/revprop.md#d3137t334)**
+-   **[DITAIMP-0200](../langRef/ditaval/revprop.md#d3137t334)**
 
     How the attribute is preserved and used is implementation dependent.
 
--   **[DITAIMP-0190](../langRef/attributes/attribute-groups.md#d3604e247)**
+-   **[DITAIMP-0210](../langRef/attributes/attribute-groups.md#d3604e247)**
 
     Processors can also define custom, implementation-specific tokens for this attribute.
 
--   **[DITAIMP-0200](../langRef/attributes/attribute-groups.md#d3604e312)**
+-   **[DITAIMP-0220](../langRef/attributes/attribute-groups.md#d3604e312)**
 
     Processors can also define custom, implementation-specific tokens for this attribute.
 
--   **[DITAIMP-0210](../langRef/attributes/attribute-groups.md#d3604t1973)**
+-   **[DITAIMP-0230](../langRef/attributes/attribute-groups.md#d3604t1973)**
 
     The necessity and uses of `@encoding` for non-standard values of `@parse` are implementation-dependent.
 
--   **[DITAIMP-0220](../langRef/attributes/commonAttributes.md#d3129e503)**
+-   **[DITAIMP-0240](../langRef/attributes/commonAttributes.md#d3129e532)**
 
     Processors can also define custom, implementation-specific tokens for this attribute.
 
--   **[DITAIMP-0230](../langRef/attributes/commonAttributes.md#d3129e648)**
+-   **[DITAIMP-0250](../langRef/attributes/commonAttributes.md#d3129e677)**
 
     Processors can also define custom, implementation-specific tokens for this attribute.
 
--   **[DITAIMP-0240](../langRef/attributes/commonAttributes.md#d3129t990)**
+-   **[DITAIMP-0260](../langRef/attributes/commonAttributes.md#d3129t1019)**
 
     The necessity and uses of `@encoding` for non-standard values of `@parse` are implementation-dependent.
 
@@ -837,9 +845,9 @@ This appendix contains all the normative statements from the DITA 2.0 specificat
 
     Processors that recognize a particular `<data>` element MAY make use of it to trigger specialized rendering.
 
--   **[DITAREQ-1290](../langRef/base/foreign.md#d4494t80)**
+-   **[DITAREQ-1290](../langRef/base/foreign.md#d4494t76)**
 
-    If a processor cannot render the content, it MAY issue a warning.
+    A processor MAY issue a warning if it cannot render the foreign content or if no alternate content is provided.
 
 -   **[DITAREQ-1300](../langRef/base/hazardsymbol.md#d4217e58)**
 

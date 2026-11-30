@@ -12,55 +12,47 @@ The following groups are referenced in this specification, and they are also use
 
 -   **Architectural attributes**
 
-    This group includes a set of attributes that are defined for document-level elements such as `<topic>` and `<map>`: `@DITAArchVersion`, `@specializations`, and `@xmlns:ditaarch`.
+    This group includes a set of attributes that are defined for document-level elements such as `<topic>` and `<map>`: [`@DITAArchVersion`](#attr-DITAArchVersion), [`@specializations`](#attr-specializations), and [`@xmlns:ditaarch`](#attr-xmlnsditaarch).
 
 -   **Common map attributes**
 
-    This group includes attributes that are frequently used on map elements: `@cascade`, `@chunk`, `@collection-type`, `@keyscope`, `@linking`, `@processing-role`, `@search`, `@toc`, and `@subjectrefs`.
+    This group includes attributes that are frequently used on map elements: [`@cascade`](#attr-cascade), [`@chunk`](#attr-chunk), [`@collection-type`](#attr-collection-type), [`@keyscope`](#attr-keyscope), [`@linking`](#attr-linking), [`@processing-role`](#attr-processing-role), [`@search`](#attr-search), [`@toc`](#attr-toc), and [`@subjectrefs`](#attr-subjectrefs).
 
 -   **Complex table attributes**
 
-    This group includes attributes that are defined on table elements but not simple table elements. These attributes are part of the OASIS Exchange Table Model, unless otherwise noted. Table elements generally use only a subset of the attributes that are defined in this group. This group contains the following attributes: `@align`, `@char`, `@charoff`, `@colsep`, `@rowheader`, `@rowsep`, and `@valign`.
+    This group includes attributes that are defined on table elements but not simple table elements. These attributes are part of the OASIS Exchange Table Model, unless otherwise noted. Table elements generally use only a subset of the attributes that are defined in this group. This group contains the following attributes: [`@align`](#attr-align), [`@char`](#attr-char), [`@charoff`](#attr-charoff), [`@colsep`](#attr-colsep), [`@rowheader`](#attr-rowheader), [`@rowsep`](#attr-rowsep), and [`@valign`](#attr-valign).
 
 -   **Data-element attributes**
 
-    Includes attributes defined on `<data>` and its many specializations: `@datatype`, `@name`, and `@value`
+    Includes attributes defined on `<data>` and its many specializations: [`@datatype`](#attr-datatype), [`@name`](#attr-name), and [`@value`](#attr-value)
 
 -   **Date attributes**
 
-    Includes attributes that take date values, and are defined on metadata elements that work with date information: `@expiry` and `@golive`
+    Includes attributes that take date values, and are defined on metadata elements that work with date information: [`@expiry`](#attr-expiry) and [`@golive`](#attr-golive)
 
 -   **Display attributes**
 
-    This group includes attributes that affect the rendering of many elements: `@expanse`, `@frame`, and `@scale`.
+    This group includes attributes that affect the rendering of many elements: [`@expanse`](#attr-expanse), [`@frame`](#attr-frame), and [`@scale`](#attr-scale).
 
 -   **Inclusion attributes**
 
-    Includes attributes defined on `<include>` and its specializations: `@encoding` and `@parse`.
+    Includes attributes defined on `<include>` and its specializations: [`@encoding`](#attr-encoding) and [`@parse`](#attr-parse).
 
 -   **Link-relationship attributes**
 
-    This group includes attributes whose values can be used for representing navigational relationships: `@format`, `@href`, `@type`, and `@scope`.
+    This group includes attributes whose values can be used for representing navigational relationships: [`@format`](#attr-format), [`@href`](#attr-href), [`@type`](#attr-type), and [`@scope`](#attr-scope).
 
 -   **Simple table attributes**
 
-    **Draft comment:**Kristen J Eberlein 29 December 2021  
-    
-
-    If I have jumped to this place in a document from the element-reference topic, I want the attributes listed here in the "Simple table group" to be hyperlinked to the actual definition.
-
-    **Draft comment:**robander   
-    TO RESOLVE 13 May 2026: Not following - what updated linking is needed? Should &lt;simpletable&gt; link back to the element, or was there a problem with the links that brought you here?
-
-    This group includes attributes that are defined only on the `<simpletable>` element: `@keycol` and `@relcolwidth`. These attributes are listed in a group because the `<simpletable>` element is frequently used as a specialization base.
+    This group includes attributes that are defined only on the `<simpletable>` element: [`@keycol`](#attr-keycol) and [`@relcolwidth`](#attr-relcolwidth). These attributes are listed in a group because the `<simpletable>` element is frequently used as a specialization base.
 
 -   **Table accessibility attributes**
 
-    This group contains attributes that are defined on the `<stentry>` element and its specializations: [`@headers`](#headers) and [`@scope` \(as defined on `<stentry>`\)](#tablescope).
+    This group contains attributes that are defined on the `<stentry>` element and its specializations: [`@headers`](#attr-headers) and [`@scope` \(as defined on `<stentry>`\)](#attr-scope-simpletable).
 
 -   **Other attributes \(not in a group\)**
 
-    These are attributes that are used in the same way on more than one base element, but they are not formally grouped together: `@compact`, `@duplicates`, `@impose-role`, `@otherrole`, `@role`, and `@title-role`.
+    These are attributes that are used in the same way on more than one base element, but they are not formally grouped together: [`@compact`](#attr-compact), [`@duplicates`](#attr-duplicates), [`@impose-role`](#attr-impose-role), [`@otherrole`](#attr-otherrole), [`@role`](#attr-role), and [`@title-role`](#attr-title-role).
 
 
 ## Common attribute definitions
@@ -603,7 +595,7 @@ Common attributes, including those in the groups listed above, are defined as fo
 
     See [The scope attribute](../../archSpec/base/thescopeattribute.md) for detailed information on supported values and processing implications.
 
--   **`@scope`**
+-   **`@scope` \(as defined on `<stentry>`\)**
 
     Specifies that the current entry is a header for other table entries. The following values are valid:
 

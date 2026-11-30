@@ -4,7 +4,7 @@ title: 'Universal attribute group'
 description: 'The universal attribute group collects a set of common attributes that are available on almost every DITA element. The universal attribute group includes all attributes from the ID, localization, and metadata attribute groups, plus the class and outputclass attributes.'
 index: '../../toc.html'
 notices: '../../resources/oasis-notices.html'
-commit: '88f95587f85b38f36d10e0fea9b52fb829bf22b5'
+commit: '866cbd62732325aacc8e59a6a24741b0ddf07815'
 repository: 'oasis-tcs/dita'
 classes: ''
 ---
@@ -16,17 +16,7 @@ classes: ''
   <div class="body refbody"><p class="shortdesc">The universal attribute group collects a set of common attributes that are available on
     almost every DITA element. The universal attribute group includes all attributes from the ID,
     localization, and metadata attribute groups, plus the <code class="keyword markupname xmlatt">@class</code> and
-      <code class="keyword markupname xmlatt">@outputclass</code> attributes.<div class="draft-comment"><div><strong>Draft comment: </strong>Kristen J Eberlein 29 December 2021</div>
-      <p class="p">This is something wrong with the organizational structure of this topic ... Look at it in
-        outline form, and check that the sections, titles, and content all make logical sense with
-        the topic title of "Universal attribute group".</p>
-      <p class="p">
-        <div class="draft-comment"><div><strong>Draft comment: </strong>robander</div>TO RESOLVE 13 May 2026: Not sure what to change here.
-          Looking at the topic at dita-lang.org, the only thing that really stands out is the
-          heading "Common attribute groups". Maybe we can delete that title, check the remaining
-          content in that section for accuracy, and be done?</div>
-      </p>
-    </div></p>
+      <code class="keyword markupname xmlatt">@outputclass</code> attributes.</p>
     <section class="section" id="univ-atts__summary"><h2 class="title sectiontitle">Attributes included with the universal attributes</h2>
       
       <p class="p">The following common attribute groups are referenced in this specification. The universal
@@ -36,59 +26,31 @@ classes: ''
         
           <dt class="dt dlterm" id="univ-atts__idatts">ID attributes</dt>
           <dd class="dd">
-            <p class="p" id="univ-atts__id-attr">This group includes the attributes that enable
-              the naming and referencing of elements:
-                <code class="keyword markupname xmlatt">@conaction</code>, <code class="keyword markupname xmlatt">@conkeyref</code>,
-                <code class="keyword markupname xmlatt">@conref</code>, <code class="keyword markupname xmlatt">@conrefend</code>, and
-                <code class="keyword markupname xmlatt">@id</code>.</p>
+            <p class="p" id="univ-atts__id-attr">This group includes the attributes that enable the naming and
+              referencing of elements: <a class="xref" href="#univ-atts__attr-conaction"><code class="keyword markupname xmlatt">@conaction</code></a>, <a class="xref" href="#univ-atts__attr-conkeyref"><code class="keyword markupname xmlatt">@conkeyref</code></a>, <a class="xref" href="#univ-atts__attr-conref"><code class="keyword markupname xmlatt">@conref</code></a>, <a class="xref" href="#univ-atts__attr-conrefend"><code class="keyword markupname xmlatt">@conrefend</code></a>, and <a class="xref" href="#univ-atts__attr-id"><code class="keyword markupname xmlatt">@id</code></a>.</p>
           </dd>
         
         
           <dt class="dt dlterm" id="univ-atts__localizationatts">Localization attributes</dt>
           <dd class="dd">
-            <p class="p" id="univ-atts__localization-attr">This group includes attributes that
-              are related to translation and localization:
-                <code class="keyword markupname xmlatt">@dir</code>, <code class="keyword markupname xmlatt">@translate</code>, and
-                <code class="keyword markupname xmlatt">@xml:lang</code>.</p>
+            <p class="p" id="univ-atts__localization-attr">This group includes attributes that are related to translation
+              and localization: <a class="xref" href="#univ-atts__attr-dir"><code class="keyword markupname xmlatt">@dir</code></a>, <a class="xref" href="#univ-atts__attr-translate"><code class="keyword markupname xmlatt">@translate</code></a>, and <a class="xref" href="#univ-atts__attr-xmllang"><code class="keyword markupname xmlatt">@xml:lang</code></a>.</p>
           </dd>
         
         
           <dt class="dt dlterm" id="univ-atts__metadataatts">Metadata attributes</dt>
           <dd class="dd">
-            <p class="p" id="univ-atts__metadata-attr">This group includes common metadata attributes:
-                <code class="keyword markupname xmlatt">@base</code>, <code class="keyword markupname xmlatt">@importance</code>, <code class="keyword markupname xmlatt">@props</code>,
-                <code class="keyword markupname xmlatt">@rev</code>, and <code class="keyword markupname xmlatt">@status</code>.</p>
+            <p class="p" id="univ-atts__metadata-attr">This group includes common metadata attributes: <a class="xref" href="#univ-atts__attr-base"><code class="keyword markupname xmlatt">@base</code></a>, <a class="xref" href="#univ-atts__attr-importance"><code class="keyword markupname xmlatt">@importance</code></a>, <a class="xref" href="#univ-atts__attr-props"><code class="keyword markupname xmlatt">@props</code></a>, <a class="xref" href="#univ-atts__attr-rev"><code class="keyword markupname xmlatt">@rev</code></a>, and <a class="xref" href="#univ-atts__attr-status"><code class="keyword markupname xmlatt">@status</code></a>.</p>
           </dd>
+          
           <dd class="dd ddexpand">
-            <p class="p" id="univ-atts__specializations-of-props">The base DITA vocabulary from
-              OASIS includes several specializations of
-                <code class="keyword markupname xmlatt">@props</code>: <code class="keyword markupname xmlatt">@audience</code>,
-                <code class="keyword markupname xmlatt">@deliveryTarget</code>,
-                <code class="keyword markupname xmlatt">@otherprops</code>, <code class="keyword markupname xmlatt">@platform</code>, and
-                <code class="keyword markupname xmlatt">@product</code>. These attributes are defined as
-              attribute-extension domains. By default, they are integrated
-              into all OASIS-provided document-type shells, but they can be
-              made unavailable by implementing custom document-type
-              shells.</p>
+            <p class="p" id="univ-atts__specializations-of-props">The base DITA vocabulary from OASIS includes several
+              specializations of <code class="keyword markupname xmlatt">@props</code>: <a class="xref" href="#univ-atts__attr-audience"><code class="keyword markupname xmlatt">@audience</code></a>, <a class="xref" href="#univ-atts__attr-deliveryTarget"><code class="keyword markupname xmlatt">@deliveryTarget</code></a>, <a class="xref" href="#univ-atts__attr-otherprops"><code class="keyword markupname xmlatt">@otherprops</code></a>, <a class="xref" href="#univ-atts__attr-platform"><code class="keyword markupname xmlatt">@platform</code></a>, and <a class="xref" href="#univ-atts__attr-product"><code class="keyword markupname xmlatt">@product</code></a>. These attributes are defined as
+              attribute-extension domains. By default, they are integrated into all OASIS-provided
+              document-type shells, but they can be made unavailable by implementing custom
+              document-type shells.</p>
           </dd>
-          <dd class="dd ddexpand">
-            <div class="draft-comment"><div><strong>Draft comment: </strong>Kristen J Eberlein 29 December 2021</div>
-              <p class="p">Why do we provide information about specialization and
-                custom document-type shells here? I think that information
-                could be removed.</p>
-              <div class="p">
-                <div class="draft-comment"><div><strong>Draft comment: </strong>robander</div>TO RESOLVE 13 May 2026: I think because they're all
-                  in all of the base shells distributed by oasis? But I don't care, fine with
-                  removing this<p class="p">On second thought – it's because each of the groups above provides
-                    a list / summary of attributes in the group. These 5 are in the metadata group
-                    because they are picked up with that attribute group in the gramma files (via
-                    specialization), and on every element in the base vocabulary. I think it would
-                    be inconsistent for this section to group every attribute below *except* for
-                    those five. There may be a better way to phrase it, but I think they need to be
-                    listed</p></div>
-              </div>
-            </div>
-          </dd>
+          <dd class="dd ddexpand"></dd>
         
       </dl>
     </section>

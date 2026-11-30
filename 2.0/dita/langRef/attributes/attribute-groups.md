@@ -686,7 +686,7 @@ This group defines a set of attributes that promote table accessibility:
 
     Specifies which entries in the current table provide headers for this cell. The `@headers` attribute contains an unordered set of unique, space-separated tokens, each of which is an ID reference of an entry from the same table.
 
--   **`@scope`**
+-   **`@scope` \(as defined on `<stentry>`\)**
 
     Specifies that the current entry is a header for other table entries. The following values are valid:
 

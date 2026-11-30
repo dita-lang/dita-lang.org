@@ -4,7 +4,7 @@ title: 'Example: Multiple ditavalref elements as children of map in a root map'
 description: 'In this scenario, multiple instances of the ditavalref element are specified as direct children of the map element in a root map. This is equivalent to setting multiple sets of global filtering conditions for the root map.'
 index: '../../toc.html'
 notices: '../../resources/oasis-notices.html'
-commit: '8fbb59787dd961d64e970f176da4635283b0ee86'
+commit: '866cbd62732325aacc8e59a6a24741b0ddf07815'
 repository: 'oasis-tcs/dita'
 classes: ''
 ---
@@ -56,8 +56,8 @@ on &lt;keyword platform="mac"&gt;Mac&lt;/keyword&gt;&lt;keyword platform="linux"
       </figure>
       <p class="p">Because the title and metadata each contain filterable content, processing using the
         conditions that are referenced by the <code class="keyword markupname xmlelement">&lt;ditavalref&gt;</code> element results in
-        two variants of the title and common metadata. While this cannot be expressed using valid
-        DITA markup, it is conceptually similar to something like the following.</p>
+        two variants of the title and common metadata. While this cannot be expressed <span style="color:red;" class="ph">in a single map</span> using valid DITA markup, it is conceptually similar
+        to something like the following.</p>
       <pre class="pre codeblock"><code>&lt;!-- The following wrapperElement is not a real DITA element.
      It is used here purely as an example to illustrate one possible 
      way of picturing the conditions. --&gt;
