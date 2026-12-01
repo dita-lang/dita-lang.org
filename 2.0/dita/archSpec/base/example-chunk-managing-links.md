@@ -86,20 +86,7 @@ All links that specify `keyref="explicitSplitKey"`, `keyref="combineThisKey"`, o
 
 There is no way to unambiguously link to the child document that will result from splitting `splitThis.dita`. This is because a `<topicref>` element that specifies `@chunk` can only associate a key definition with the first or root topic in the document. While other key definition elements can be used to associate keys with other topics in the same document, that can only be done outside of the navigation context that uses `@chunk`. As a result, a processor cannot guarantee whether the intended link target is the split topic from the chunked context or a use of the same topic in the second context.
 
-It is possible for an implementation to define its own way to resolve this ambiguity. However, if a situation requires both multiple instances of split topics and unambiguous cross-implementation links to those split topics, alternate reuse mechanisms need to be considered.
-
-**Draft comment:**Kristen J Eberlein 03 February 2022  
-
-
-What do we mean by cross-implementation links? Can we rephrase this? Or simply remove the adjective "cross-implementation"?
-
-I think that the situation that we are targeting involves the following:
-
--   Multiple navigational references to a topic, at least one of which is chunked
--   A need to have unambiguous links to each instance of the topic
-
-**Draft comment:**robander   
-TO RESOLVE 11 May 2026: Within the context – this is a paragraph about how implementations can do their own thing. So if you need "unambiguous" resolution across different implementations, you can't rely on that and need to consider alternate reuse mechanisms. We can rephrase to just say "...and unambiguous links to those split topics that resolve the same way across all DITA implementations"
+It is possible for an implementation to define its own way to resolve this ambiguity. However, if a situation requires both multiple instances of split topics and unambiguous links that work across implementations, alternate reuse mechanisms need to be considered.
 
 **Parent topic:**[Examples of the chunk attribute](../../archSpec/base/examples-of-chunking.md)
 

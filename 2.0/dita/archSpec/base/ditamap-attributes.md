@@ -1,22 +1,10 @@
 ---
-author: OASIS DITA Technical Committee
+author: [OASIS DITA Technical Committee, OASIS DITA Technical Committee]
 ---
 
 # DITA map attributes
 
 DITA maps have unique attributes that are designed to control the way that relationships are interpreted for different output purposes. In addition, DITA maps share many metadata and linking attributes with DITA topics.
-
-**Draft comment:**rodaande   
-We currently redefine a lot of attributes in this topic that are more comprehensively defined in the element reference; we need to reconcile those that are defined differently and ideally reuse definitions.
-
-Kris Eberlein, 28 September 2022
-
-I alphabeticized the attributes in this topic. I also added them to draft comments in the definitions in the "Attributes" topics, so that we could consider them side-by-side.
-
-**Draft comment:**robander   
-TO RESOLVE 11 May 2026: compare side-by-side, set up conref level reuse if we can, and if not, just make sure they do not conflict and move on.
-
-Update 20 May 2026: Kris will look at this section
 
 DITA maps often encode structures that are specific to a particular medium or output, for example, HTML pages or a PDF document. Attributes, such as `@deliveryTarget` and `@toc`, are designed to help processors interpret the DITA map for each kind of output.
 
@@ -54,7 +42,7 @@ DITA maps often encode structures that are specific to a particular medium or ou
 
 -   **`@keyscope`**
 
-    Defines a new scope for key definition and resolution, and gives the scope one or more names. For more information about key scopes, see [Scoping keys with the keyscope attribute](keyScopes.md).
+    Defines a new scope for key definition and resolution, and gives the scope one or more names. For more information about key scopes, see [Scoping keys with the keyscope attribute](../../common/../archSpec/base/keyScopes.md).
 
 -   **`@linking`**
 
@@ -68,7 +56,7 @@ DITA maps often encode structures that are specific to a particular medium or ou
 
     -   **`linking="none"`**
 
-        Specifies that the topic does not exist in the map for the purposes of calculating links.
+        Specifies that the topic is ignored for the purpose of calculating links.
 
     -   **`linking="sourceonly"`**
 
@@ -104,7 +92,7 @@ DITA maps often encode structures that are specific to a particular medium or ou
 
 -   **`@search`**
 
-    Specifies whether the topic is included in search indexes.
+    Specifies whether the referenced topic is included in search indexes.
 
 -   **`@toc`**
 

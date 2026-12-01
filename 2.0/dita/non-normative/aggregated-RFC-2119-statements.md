@@ -125,11 +125,11 @@ This appendix contains all the normative statements from the DITA 2.0 specificat
 
     In such cases processors MAY provide an error or warning message.
 
--   **[DITAERR-0290](../langRef/attributes/attribute-groups.md#d3604e2020)**
+-   **[DITAERR-0290](../langRef/attributes/attribute-groups.md#d3604e1754)**
 
     It is an error to use `parse="xml"` anywhere other than within `<foreign>` or a specialization thereof.
 
--   **[DITAERR-0300](../langRef/attributes/commonAttributes.md#d3129e1765)**
+-   **[DITAERR-0300](../langRef/attributes/commonAttributes.md#d3129e1523)**
 
     It is an error to use `parse="xml"` anywhere other than within `<foreign>` or a specialization thereof.
 
@@ -236,7 +236,7 @@ This appendix contains all the normative statements from the DITA 2.0 specificat
 
     Processors can also define custom, implementation-specific tokens for this attribute.
 
--   **[DITAIMP-0230](../langRef/attributes/attribute-groups.md#d3604t1973)**
+-   **[DITAIMP-0230](../langRef/attributes/attribute-groups.md#d3604t1707)**
 
     The necessity and uses of `@encoding` for non-standard values of `@parse` are implementation-dependent.
 
@@ -248,7 +248,11 @@ This appendix contains all the normative statements from the DITA 2.0 specificat
 
     Processors can also define custom, implementation-specific tokens for this attribute.
 
--   **[DITAIMP-0260](../langRef/attributes/commonAttributes.md#d3129t1019)**
+-   **[DITAIMP-0260](../langRef/attributes/commonAttributes.md#d3129t862)**
+
+    How duplicate links are determined is implementation dependent.
+
+-   **[DITAIMP-0270](../langRef/attributes/commonAttributes.md#d3129t927)**
 
     The necessity and uses of `@encoding` for non-standard values of `@parse` are implementation-dependent.
 

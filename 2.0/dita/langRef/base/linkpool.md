@@ -46,15 +46,15 @@ The following attributes are available on this element: [universal attributes](.
 
 -   **`@collection-type` \(common map attributes\)**
 
-    Specifies how topics or links relate to each other. The processing default is unordered, although no default is specified in the OASIS-provided grammar files. The following values are valid:
+    Specifies how topic references or linked resources within the current element relate to each other. The processing default is unordered, although no default is specified in the OASIS-provided grammar files. The following values are valid:
 
     -   **unordered**
 
-        Indicates that the order of the child topics is not significant.
+        Indicates that the order of the child topics or linked resources is not significant.
 
     -   **sequence**
 
-        Indicates that the order of the child topics is significant. Output processors will typically link between them in order.
+        Indicates that the order of the child topics or linked resources is significant. Output processors will typically link between them in order.
 
     -   **choice**
 
@@ -62,33 +62,13 @@ The following attributes are available on this element: [universal attributes](.
 
     -   **family**
 
-        Indicates a tight grouping in which each of the referenced topics not only relates to the current topic but also relates to each other.
+        Indicates a tight grouping in which each of the referenced topics or linked resources not only relates to the current topic but also relates to each other.
 
-        **Draft comment:**Kristen J Eberlein 28 September 2022  
-        
+        For additional information on how to manage linking with `@collection-type` in maps, see [Controlling link relationships with collection-type and linking](../../archSpec/base/controlling-linking-with-attributes.md).
 
-        Here is the content from the "DITA map attributes" topic:
-
-        -   **`@collection-type`**
-
-            The `@collection-type` attribute specifies how the children of a `<topicref>` element relate to their parent and to each other. This attribute, which is set on the parent element, typically is used by processors to determine how to generate navigation links in the rendered topics. exampleFor example, a `@collection-type` value of "sequence" indicates that children of the specifying `<topicref>` element represent an ordered sequence of topics; processors might add numbers to the list of child topics or generate next/previous links for online presentation. This attribute is available in topics on the `<linklist>` and `<linkpool>` elements, where it has the same behavior. Where the `@collection-type` attribute is available on elements that cannot directly contain elements, the behavior of the attribute is undefined.
-
-        **Draft comment:**robander   
-        TO RESOLVE 13 May 2026: Make sure nothing here conflicts, and add a link from this to the architectural section
-
-        **Draft comment:**Kristen J Eberlein 28 September 2022  
-        
-
-        In the definitions of the supported values, do we want to refer to "resources" instead of "topics"? Since we specify that `@collection-type` specifies "how topics **or links** relate to each other" ...
-
-        **Draft comment:**robander   
-        TO RESOLVE 13 May 2026: Good point, no strong feeling, but we should be consistent here, we already use "topics", "child topics", "children", and "referenced topics". Maybe:
-
-        -   Start with "Specifies how child topic references or links within the current element relate to each other"? Since this applies to children and we only sort of say that in the definitions of the tokens
-        -   When describing the tokens, maybe use "referenced resources", as in "Indicates that the order of the referenced resources is not significant"
 -   **`@duplicates`**
 
-    Specifies whether duplicate links are removed from a group of links. Duplicate links are links that address the same resource using the same properties, such as link text and link role. How duplicate links are determined is processor-specific. The following values are valid:
+    Specifies whether duplicate links are removed from a group of links. Duplicate links are links that address the same resource using the same properties, such as link text and link role. How duplicate links are determined is implementation dependent. The following values are valid:
 
     -   **yes**
 
@@ -103,12 +83,6 @@ The following attributes are available on this element: [universal attributes](.
         See [Using the -dita-use-conref-target value](../../common/../archSpec/base/ditauseconreftarget.md) for more information.
 
     The suggested processing default is yes within `<linklist>` elements and no for other links.
-
-    **Draft comment:**robander Dec 28 2021  
-    "How duplicate links are determined is processor-specific" ==&gt; this should be included in any updates to standardize language around "implementation dependent".
-
-    **Draft comment:**robander   
-    TO RESOLVE 13 May 2026: Ugh, we still need to do this - a review of the spec for any wording that hits at this, and then make it specific. Maybe a magic robot can help find all instances here.
 
 -   **`@format` \(link-relationship attributes\)**
 

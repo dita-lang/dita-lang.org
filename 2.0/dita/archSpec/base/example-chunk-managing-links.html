@@ -4,7 +4,7 @@ title: 'Example: Managing links when chunking'
 description: 'If a topic is referenced more than once and one of those instances involves chunking, links to that topic might be ambiguous. In most such cases, using key references to keys that are defined directly on the chunked instance of the topic will give the correct result.'
 index: '../../toc.html'
 notices: '../../resources/oasis-notices.html'
-commit: '8fbb59787dd961d64e970f176da4635283b0ee86'
+commit: 'ea95f177e2c92871000036d426561a0a52d2a360'
 repository: 'oasis-tcs/dita'
 classes: ''
 ---
@@ -13,13 +13,10 @@ classes: ''
 <h1 class="title topictitle1" id="ariaid-title1">Example: Managing links when chunking</h1>
   
   
-<div class="body conbody"><p class="non-normative-label">This section is non-normative.</p><div class="abstract">
-    
-     <span style="color:red;" class="shortdesc">If a topic is referenced more than once and one of those instances
-      involves chunking, links to that topic might be ambiguous. In most such cases, using key
-      references to keys that are defined directly on the chunked instance of the topic will give
-      the correct result.</span>
-  </div>
+<div class="body conbody"><p class="non-normative-label">This section is non-normative.</p><p style="color:red;" class="shortdesc">If a topic is referenced more than once and one of those instances
+    involves chunking, links to that topic might be ambiguous. In most such cases, using key
+    references to keys that are defined directly on the chunked instance of the topic will give the
+    correct result.</p>
     <figure class="fig fignone"><figcaption><span class="fig--title-label">Figure 1. </span>Source map and the topic documents that it references </figcaption>
       
       <p class="p">Consider the following DITA map, which is used for all examples in
@@ -175,32 +172,10 @@ classes: ''
         the navigation context that uses <code class="keyword markupname xmlatt">@chunk</code><span style="color:red;" class="ph">. As</span> a result, a processor cannot guarantee
         whether the intended link target is the split topic from the
         chunked context or a use of the same topic in the second context. </p>
-      <p class="p">It is possible for an implementation to define its own way to
-        resolve this ambiguity. <span style="color:red;" class="ph">However</span>, if a
-        situation requires both multiple instances of split topics and
-        unambiguous cross-implementation links to those split topics,
-        alternate reuse mechanisms need to be considered.</p>
-      <div class="p">
-        <div class="draft-comment"><div><strong>Draft comment: </strong>Kristen J Eberlein 03 February 2022</div>
-          <p class="p">What do we mean by <dfn class="term">cross-implementation links</dfn>?
-            Can we rephrase this? Or simply remove the adjective
-            "cross-implementation"?</p>
-          <div class="p">I think that the situation that we are targeting involves the following:<ul class="ul">
-              <li class="li">Multiple navigational references to a topic, at least one
-                of which is chunked</li>
-              <li class="li">A need to have unambiguous links to each instance of the
-                topic</li>
-            </ul></div>
-          <p class="p">
-            <div class="draft-comment"><div><strong>Draft comment: </strong>robander</div>TO RESOLVE 11 May 2026: Within the context – this is a
-              paragraph about how implementations can do their own thing. So if you need
-              "unambiguous" resolution across different implementations, you can't rely on that and
-              need to consider alternate reuse mechanisms. We can rephrase to just say "...and
-              unambiguous links to those split topics that resolve the same way across all DITA
-              implementations"</div>
-          </p>
-        </div>
-      </div>
+      <p class="p">It is possible for an implementation to define its own way to resolve this ambiguity. <span style="color:red;" class="ph">However</span>, if a situation requires both multiple instances of split
+        topics and unambiguous links that work across implementations, alternate reuse mechanisms
+        need to be considered.</p>
+      <p class="p"></p>
     </figure>
 </div>
 <nav role="navigation" class="related-links"><div class="familylinks"><div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-of-chunking.html" title="These examples illustrate the processing expectations for various scenarios that involve the chunk attribute. The processing examples use either before and after sample markup or expanded syntax that shows the equivalent markup without the chunk attribute.">Examples of the chunk attribute</a></div></div></nav><aside class="section-toc" role="aside"></aside></article></main>

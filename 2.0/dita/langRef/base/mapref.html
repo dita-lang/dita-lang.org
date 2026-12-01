@@ -4,7 +4,7 @@ title: 'mapref'
 description: 'A map reference is a mechanism for referencing a DITA map from a DITA map.'
 index: '../../toc.html'
 notices: '../../resources/oasis-notices.html'
-commit: '866cbd62732325aacc8e59a6a24741b0ddf07815'
+commit: 'ea95f177e2c92871000036d426561a0a52d2a360'
 repository: 'oasis-tcs/dita'
 classes: ''
 ---
@@ -102,85 +102,30 @@ classes: ''
         implementation-specific tokens for this attribute.</p><p class="p">For a detailed
               description of the <code class="keyword markupname xmlatt">@chunk</code> attribute and its usage, see <a class="xref" href="../../archSpec/base/chunking.html" title="Content often needs to be delivered in a different granularity than it is authored. The chunk attribute enables map authors to specify that multiple source documents should be combined into a single document for delivery or that a single source document should be split into multiple documents for delivery.">Chunking</a>.</p></dd><dt class="dt dlterm" id="mapref__attr-collection-type"><code class="keyword markupname xmlatt">@collection-type</code>
             <span class="ph">(common map
-            attributes)</span></dt><dd class="dd">Specifies how topics or links relate to each other. The
-            processing default is <span class="keyword">unordered</span>, although no
-            default is specified in the OASIS-provided grammar files. The
-            following values are valid:<dl class="dl" id="mapref__colltypevalues">
+            attributes)</span></dt><dd class="dd">Specifies how topic references or linked resources within the current element relate
+            to each other. The processing default is <span class="keyword">unordered</span>, although no
+            default is specified in the OASIS-provided grammar files. The following values are
+              valid:<dl class="dl" id="mapref__colltypevalues">
               
                 <dt class="dt dlterm">unordered </dt>
-                <dd class="dd">Indicates that the order of the child topics is not
+                <dd class="dd">Indicates that the order of the child topics or linked resources is not
                   significant. </dd>
               
               
                 <dt class="dt dlterm">sequence </dt>
-                <dd class="dd">Indicates that the order of the child topics is
-                  significant. Output processors will typically link
-                  between them in order. </dd>
+                <dd class="dd">Indicates that the order of the child topics or linked resources is significant.
+                  Output processors will typically link between them in order. </dd>
               
               
                 <dt class="dt dlterm">choice </dt>
-                <dd class="dd">Indicates that one of the children should be
-                  selected.</dd>
+                <dd class="dd">Indicates that one of the children should be selected.</dd>
               
               
                 <dt class="dt dlterm">family </dt>
-                <dd class="dd">Indicates a tight grouping in which each of the
-                  referenced topics not only relates to the current topic
-                  but also relates to each other.<div class="draft-comment"><div><strong>Draft comment: </strong>Kristen J Eberlein 28 September 2022</div>
-                    <p class="p">Here is the content from the "DITA map attributes"
-                      topic:</p>
-                    <dl class="dl">
-                      
-                        <dt class="dt dlterm"><code class="keyword markupname xmlatt">@collection-type</code>
-                        </dt>
-                        <dd class="dd">The <code class="keyword markupname xmlatt">@collection-type</code> attribute
-                          specifies how the children of a
-                            <code class="keyword markupname xmlelement">&lt;topicref&gt;</code> element
-                          relate to their parent and to each other. This
-                          attribute, which is set on the parent element,
-                          typically is used by processors to determine how
-                          to generate navigation links in the rendered
-                          topics. <span class="ph example">For example, a
-                            <code class="keyword markupname xmlatt">@collection-type</code> value of
-                          "sequence" indicates that children of the
-                          specifying <code class="keyword markupname xmlelement">&lt;topicref&gt;</code>
-                          element represent an ordered sequence of topics;
-                          processors might add numbers to the list of child
-                          topics or generate next/previous links for online
-                          presentation.</span> This attribute is available in
-                          topics on the <code class="keyword markupname xmlelement">&lt;linklist&gt;</code>
-                          and <code class="keyword markupname xmlelement">&lt;linkpool&gt;</code> elements,
-                          where it has the same behavior. Where the
-                            <code class="keyword markupname xmlatt">@collection-type</code> attribute is
-                          available on elements that cannot directly
-                          contain elements, the behavior of the attribute
-                          is undefined. </dd>
-                      
-                    </dl>
-                    <p class="p">
-                      <div class="draft-comment"><div><strong>Draft comment: </strong>robander</div>TO RESOLVE 13 May 2026: Make sure nothing
-                        here conflicts, and add a link from this to the architectural
-                        section</div>
-                    </p>
-                  </div><div class="draft-comment"><div><strong>Draft comment: </strong>Kristen J Eberlein 28 September 2022</div>
-                    <p class="p">In the definitions of the supported values, do we
-                      want to refer to "resources" instead of "topics"?
-                      Since we specify that
-                        <code class="keyword markupname xmlatt">@collection-type</code> specifies "how
-                      topics <strong class="ph b">or links</strong> relate to each other" ...</p>
-                    <div class="p">
-                      <div class="draft-comment"><div><strong>Draft comment: </strong>robander</div>TO RESOLVE 13 May 2026: Good point, no strong
-                        feeling, but we should be consistent here, we already use "topics", "child
-                        topics", "children", and "referenced topics". Maybe:<ul class="ul" id="mapref__ul_dbr_ylz_fjc">
-                          <li class="li">Start with "Specifies how child topic references or links within the
-                            current element relate to each other"? Since this applies to children
-                            and we only sort of say that in the definitions of the tokens</li>
-                          <li class="li">When describing the tokens, maybe use "referenced resources", as in
-                            "Indicates that the order of the referenced resources is not
-                            significant"</li>
-                        </ul></div>
-                    </div>
-                  </div></dd>
+                <dd class="dd">Indicates a tight grouping in which each of the referenced topics or linked
+                  resources not only relates to the current topic but also relates to each
+                    other.<p class="p">For additional information on how to manage linking with
+                      <code class="keyword markupname xmlatt">@collection-type</code> in maps, see <a class="xref" href="../../archSpec/base/controlling-linking-with-attributes.html" title="In DITA maps, the collection-type and linking attributes can be used to modify default linking behavior and to make implied relationships explicit.">Controlling link relationships with collection-type and linking</a>.</p></dd>
               
             </dl></dd><dt class="dt dlterm" id="mapref__attr-format"><code class="keyword markupname xmlatt">@format</code>
             <span class="ph">(link-relationship
@@ -215,137 +160,45 @@ classes: ''
         
             </dl><p class="p"><span class="ph">See <a class="xref" href="../../archSpec/base/impose-topicref-role.html" title="When specialized topicref elements reference a map, they might imply a semantic role for the referenced content. The impose-role attribute provides a mechanism to declare that such references impose their original role on referenced content.">Imposing roles when referencing a map</a> for detailed
                 information on processing implications.</span></p></dd><dd class="dd ddexpand">The <code class="keyword markupname xmlatt">@impose-role</code> attribute has a fixed value of
-                <span class="keyword">keeptarget</span>.</dd><dt class="dt dlterm" id="mapref__attr-keyref"><code class="keyword markupname xmlatt">@keyref</code></dt><dd class="dd" id="mapref__def-keyref"><span class="ph" id="mapref__keyrefDescription">Specifies a key name that acts as a
-              redirectable reference based on a key definition within a map.<span class="ph"> See
+                <span class="keyword">keeptarget</span>.</dd><dt class="dt dlterm" id="mapref__attr-keyref"><code class="keyword markupname xmlatt">@keyref</code></dt><dd class="dd" id="mapref__def-keyref"><span class="ph" id="mapref__keyrefDescription">Specifies a key name that acts as an
+              indirect reference based on a key definition within a map.<span class="ph"> See
                   <a class="xref" href="../../archSpec/base/thekeyrefattribute.html" title="The keyref attribute provides an indirect, late-bound reference to topics, to collections of topics (ditabase), to maps, to referenceable portions of maps, to non-DITA documents, to external URIs, or to XML content contained within a key definition topic reference. For content reference relationships, the conkeyref attribute similarly provides an indirect, late-bound reference to reusable content. When the DITA content is processed, the key references are resolved using key definitions from DITA maps.">Referencing a key with the keyref attribute</a> for information on using this
-              attribute.</span></span><div class="draft-comment"><div><strong>Draft comment: </strong>robander</div>The definiton above for @keyref should be synchronized with the
-              definition in the linked section on keys.<p class="p">
-                <div class="draft-comment"><div><strong>Draft comment: </strong>robander</div>TO RESOLVE 13 May 2026: Check the topic we link to
-                  and make sure this is consistent, then remove the draft comment</div>
-              </p></div></dd><dt class="dt dlterm" id="mapref__attr-keys"><code class="keyword markupname xmlatt">@keys</code></dt><dd class="dd">Specifies one or more names for a resource.<span class="ph"> See <a class="xref" href="../../archSpec/base/thekeysattribute.html" title="A keys attribute consists of one or more space-separated keys. Map authors define keys using a topicref or topicref specialization that contains the keys attribute. Each key definition introduces an identifier for a resource referenced from a map. Keys resolve to the resources given as the href value on the key definition topicref element, to content contained within the key definition topicref element, or both.">Setting key names with the keys attribute</a> for information on using this attribute.</span></dd><dt class="dt dlterm" id="mapref__attr-keyscope"><code class="keyword markupname xmlatt">@keyscope</code>
+              attribute.</span></span></dd><dt class="dt dlterm" id="mapref__attr-keys"><code class="keyword markupname xmlatt">@keys</code></dt><dd class="dd">Specifies one or more names for a resource.<span class="ph"> See <a class="xref" href="../../archSpec/base/thekeysattribute.html" title="A keys attribute consists of one or more space-separated keys. Map authors define keys using a topicref or topicref specialization that contains the keys attribute. Each key definition introduces an identifier for a resource referenced from a map. Keys resolve to the resources given as the href value on the key definition topicref element, to content contained within the key definition topicref element, or both.">Setting key names with the keys attribute</a> for information on using this attribute.</span></dd><dt class="dt dlterm" id="mapref__attr-keyscope"><code class="keyword markupname xmlatt">@keyscope</code>
             <span class="ph">(common map
-            attributes)</span></dt><dd class="dd">Specifies that the element marks the boundaries of a key
-            scope. <p class="p">See <a class="xref" href="../../archSpec/base/keyScopes.html" title="Key scopes enable map authors to specify different sets of key definitions for different map branches.">Scoping keys with the keyscope attribute</a> for
-              information on using this attribute.</p><div class="draft-comment"><div><strong>Draft comment: </strong>Kristen J Eberlein 28 September 2022</div>
-              <p class="p">Here is the content from the "DITA map attributes"
-                topic:</p>
-              <dl class="dl">
-                
-                  <dt class="dt dlterm"><code class="keyword markupname xmlatt">@keyscope</code></dt>
-                  <dd class="dd">Defines a new scope for key definition and
-                    resolution, and gives the scope one or more names. For
-                    more information about key scopes, see <a class="xref" href="../../archSpec/base/key-based-addressing.html" title="DITA keys provide an alternative to direct addressing. The key reference mechanism provides a layer of indirection so that resources can be defined at the DITA map level instead of locally in each topic. Those resources can include URIs, metadata, variable text strings, and more.">Indirect key-based addressing</a>.</dd>
-                
-              </dl>
-              <div class="p">
-                <div class="draft-comment"><div><strong>Draft comment: </strong>robander</div>TO RESOLVE 13 May 2026: Double check each to make
-                  sure the latest content is consistent, and remove the draft comment<p class="p">But also …
-                    it might be a good idea to keep this draft comment (and others for the
-                    keys/keyref stuff) until after that section is fully reviewed, so that we have
-                    an easy way to find these "content should be consistent"
-                  issues</p></div>
-              </div>
-            </div></dd><dt class="dt dlterm" id="mapref__attr-linking"><code class="keyword markupname xmlatt">@linking</code>
+            attributes)</span></dt><dd class="dd">Defines a new scope for key definition and resolution, and
+              gives the scope one or more names. For more information about key scopes, see <a class="xref" href="../../common/../archSpec/base/keyScopes.html" title="Key scopes enable map authors to specify different sets of key definitions for different map branches.">Scoping keys with the keyscope attribute</a>.</dd><dt class="dt dlterm" id="mapref__attr-linking"><code class="keyword markupname xmlatt">@linking</code>
             <span class="ph">(common map
             attributes)</span></dt><dd class="dd">Specifies linking characteristics of a topic specific to the location of this
             reference in a map. <span class="ph">If the value is not specified
           locally, the value might cascade from another element in the map
-          (for cascade rules, see <a class="xref" href="../../common/../archSpec/base/cascading-in-a-ditamap.html#cascading-in-a-ditamap" title="Certain attributes cascade throughout a map, which facilitates attribute and metadata management. When attributes cascade, they apply to the elements that are children of the element where the attributes were specified. Cascading applies to a containment hierarchy, as opposed to a specialization hierarchy.">Cascading of metadata attributes in a DITA map</a>).</span>
-            <div class="draft-comment"><div><strong>Draft comment: </strong>robander Dec 28 2021</div>The text below matches <a class="xref" href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part3-all-inclusive/langRef/attributes/commonMapAttributes.html#topicref-atts__linking" target="_blank" rel="external noopener">1.3 spec text</a> but I'm nervous about "cannot
-              link" type definition. It's describing how to generate links based on the current
-              context in the map - it's not describing what the topic itself is allowed to link to,
-              which is how I interpret "can".<div class="p">
-                <div class="draft-comment"><div><strong>Draft comment: </strong>robander</div>TO RESOLVE 13 May 2026: Yeah we should remove the
-                  can/cannot and replace with a description of the intent here... like, targetonly
-                  "The topic or resource can be the target of any context based linking, but is not
-                  meant to be updated with links related to this context."<p class="p">similarly, none could
-                    be "The topic or resource does not participate in any context-based
-                  linking"</p></div>
-              </div></div>The following values are valid:<dl class="dl">
+          (for cascade rules, see <a class="xref" href="../../common/../archSpec/base/cascading-in-a-ditamap.html#cascading-in-a-ditamap" title="Certain attributes cascade throughout a map, which facilitates attribute and metadata management. When attributes cascade, they apply to the elements that are children of the element where the attributes were specified. Cascading applies to a containment hierarchy, as opposed to a specialization hierarchy.">Cascading of metadata attributes in a DITA map</a>).</span> The following
+            values are valid:<dl class="dl">
               
-                <dt class="dt dlterm"><span class="keyword">targetonly</span></dt>
-                <dd class="dd">A topic can only be linked to and cannot link to other topics.</dd>
-              
-              
-                <dt class="dt dlterm"><span class="keyword">sourceonly</span></dt>
-                <dd class="dd">A topic cannot be linked to but can link to other topics.</dd>
+                <dt class="dt dlterm">none </dt>
+                <dd class="dd">The referenced topic is ignored for the puposes of calculating links.</dd>
               
               
                 <dt class="dt dlterm">normal </dt>
-                <dd class="dd">A topic can be linked to and can link to other topics. Use this to override the
-                  linking value of a parent topic. </dd>
+                <dd class="dd">The referenced topic can be linked to and can link to other topics.</dd>
               
               
-                <dt class="dt dlterm">none </dt>
-                <dd class="dd">A topic cannot be linked to or link to other topics.</dd>
+                <dt class="dt dlterm"><span class="keyword">sourceonly</span></dt>
+                <dd class="dd">The referenced topic will link to other topics, but links should not be
+                  generated to this topic.</dd>
+              
+              
+                <dt class="dt dlterm"><span class="keyword">targetonly</span></dt>
+                <dd class="dd">The referenced topic will be linked to, but links should not be generated from
+                  this topic to others.</dd>
               
               
           <dt class="dt dlterm"><span class="keyword">-dita-use-conref-target</span></dt>
           <dd class="dd">See <a class="xref" href="../../common/../archSpec/base/ditauseconreftarget.html" title="When an element uses conref to pull in content, for any of its attributes assigned a value of -dita-use-conref-target, the resulting value for those attributes is also pulled in from the referenced element.">Using the -dita-use-conref-target value</a>
             for more information. </dd>
         
-            </dl><div class="draft-comment"><div><strong>Draft comment: </strong>Kristen J Eberlein 28 September 2022</div>
-              <p class="p">Here is the content from the "DITA map attributes" topic:</p>
-              <dl class="dl">
-                
-                  <dt class="dt dlterm"><code class="keyword markupname xmlatt">@linking</code></dt>
-                  <dd class="dd">
-                    <p class="p">By default, the relationships between the topics that are referenced in a map
-                      are reciprocal:</p>
-                    <ul class="ul">
-                      <li class="li">Child topics link to parent topics and vice versa. </li>
-                      <li class="li">Next and previous topics in a sequence link to each other. </li>
-                      <li class="li">Topics in a family link to their sibling topics. </li>
-                      <li class="li">Topics referenced in the table cells of the same row in a relationship
-                        table link to each other. A topic referenced within a table cell does not
-                        (by default) link to other topics referenced in the same table cell. </li>
-                    </ul>
-                    <p class="p">This behavior can be modified by using the <code class="keyword markupname xmlatt">@linking</code>
-                      attribute, which enables an author or information architect to specify how a
-                      topic participates in a relationship. The following values are valid:</p>
-                    <dl class="dl">
-                      
-                        <dt class="dt dlterm"><code class="ph codeph">linking="none"</code>
-                        </dt>
-                        <dd class="dd">Specifies that the topic does not exist in the map for the purposes of
-                          calculating links. </dd>
-                      
-                      
-                        <dt class="dt dlterm"><code class="ph codeph">linking="sourceonly"</code>
-                        </dt>
-                        <dd class="dd">Specifies that the topic will link to its related topics but not vice
-                          versa. </dd>
-                      
-                      
-                        <dt class="dt dlterm"><code class="ph codeph">linking="targetonly"</code>
-                        </dt>
-                        <dd class="dd">Specifies that the related topics will link to it but not vice versa.
-                        </dd>
-                      
-                      
-                        <dt class="dt dlterm"><code class="ph codeph">linking="normal"</code>
-                        </dt>
-                        <dd class="dd">Default value. It specifies that linking will be reciprocal (the topic
-                          will link to related topics, and they will link back to it). </dd>
-                      
-                    </dl>
-                    <p class="p">Authors also can create links directly in a topic by using the
-                        <code class="keyword markupname xmlelement">&lt;xref&gt;</code> or <code class="keyword markupname xmlelement">&lt;link&gt;</code> elements, but
-                      in most cases map-based linking is preferable, because links in topics create
-                      dependencies between topics that can hinder reuse. </p>
-                    <p class="p">Note that while the relationships between the topics that are referenced in a
-                      map are reciprocal, the relationships merely <em class="ph i">imply</em> reciprocal links in
-                      generated output that includes links. The rendered navigation links are a
-                      function of the presentation style that is determined by the processor. </p>
-                  </dd>
-                
-              </dl>
-              <p class="p">
-                <div class="draft-comment"><div><strong>Draft comment: </strong>robander</div>TO RESOLVE 13 May 2026: Ensure there is nothing
-                  conflicting, and add a link from here to the more architectural info that gives
-                  all the details</div>
-              </p>
-            </div></dd><dt class="dt dlterm" id="mapref__attr-processing-role"><code class="keyword markupname xmlatt">@processing-role</code>
+            </dl><p class="p">For additional information on how to manage linking with
+                <code class="keyword markupname xmlatt">@linking</code>, see <a class="xref" href="../../archSpec/base/controlling-linking-with-attributes.html" title="In DITA maps, the collection-type and linking attributes can be used to modify default linking behavior and to make implied relationships explicit.">Controlling link relationships with collection-type and linking</a> and <a class="xref" href="../../archSpec/base/ditamap-attributes.html#ditamap-attributes__linking"><code class="keyword markupname xmlatt">@linking</code></a> in the
+              DITA Map attributes overview.</p></dd><dt class="dt dlterm" id="mapref__attr-processing-role"><code class="keyword markupname xmlatt">@processing-role</code>
             <span class="ph">(common map
             attributes)</span></dt><dd class="dd" id="mapref__def-processing-role">Specifies whether the referenced resource is processed
             normally or treated as a resource that is only included in order to resolve references,
@@ -381,25 +234,13 @@ classes: ''
                 <a class="xref" href="../../archSpec/base/thescopeattribute.html" title="The scope attribute identifies the closeness of the relationship between the current document and the target resource.">The scope attribute</a> for detailed information
               on supported values and processing implications.</p></dd><dt class="dt dlterm" id="mapref__attr-search"><code class="keyword markupname xmlatt">@search</code>
             <span class="ph">(common map
-            attributes)</span></dt><dd class="dd">Specifies whether the target is available for searching. <span class="ph">If the value is not specified
+            attributes)</span></dt><dd class="dd"><span class="ph">Specifies
+          whether the referenced topic is included in search indexes.</span>
+            <span class="ph">If the value is not specified
           locally, the value might cascade from another element in the map
           (for cascade rules, see <a class="xref" href="../../common/../archSpec/base/cascading-in-a-ditamap.html#cascading-in-a-ditamap" title="Certain attributes cascade throughout a map, which facilitates attribute and metadata management. When attributes cascade, they apply to the elements that are children of the element where the attributes were specified. Cascading applies to a containment hierarchy, as opposed to a specialization hierarchy.">Cascading of metadata attributes in a DITA map</a>).</span> The following values are valid:
               <span class="keyword">yes</span>, <span class="keyword">no</span>, and
-              <span class="keyword">-dita-use-conref-target</span>.<div class="draft-comment"><div><strong>Draft comment: </strong>Kristen J Eberlein 28 September 2022</div>
-              <p class="p">Here is the content from the "DITA map attributes" topic:</p>
-              <dl class="dl">
-                
-                  <dt class="dt dlterm"><code class="keyword markupname xmlatt">@search</code>
-                  </dt>
-                  <dd class="dd"> Specifies whether the topic is included in search indexes. </dd>
-                
-              </dl>
-              <p class="p">
-                <div class="draft-comment"><div><strong>Draft comment: </strong>robander</div>TO RESOLVE 13 May 2026: Update to use the same
-                  description, these are very similar but not exact. If the description is this
-                  short and similar it should be reused with conref.</div>
-              </p>
-            </div></dd><dt class="dt dlterm" id="mapref__attr-subjectrefs"><code class="keyword markupname xmlatt">@subjectrefs</code>
+              <span class="keyword">-dita-use-conref-target</span>.</dd><dt class="dt dlterm" id="mapref__attr-subjectrefs"><code class="keyword markupname xmlatt">@subjectrefs</code>
             <span class="ph">(common map
             attributes)</span></dt><dd class="dd">Specifies one or more keys that are each defined by a subject
             definition in a subject scheme map. Multiple values are

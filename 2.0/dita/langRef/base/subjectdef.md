@@ -54,15 +54,15 @@ The following attributes are available on this element: [universal attributes](.
 
 -   **`@collection-type` \(common map attributes\)**
 
-    Specifies how topics or links relate to each other. The processing default is unordered, although no default is specified in the OASIS-provided grammar files. The following values are valid:
+    Specifies how topic references or linked resources within the current element relate to each other. The processing default is unordered, although no default is specified in the OASIS-provided grammar files. The following values are valid:
 
     -   **unordered**
 
-        Indicates that the order of the child topics is not significant.
+        Indicates that the order of the child topics or linked resources is not significant.
 
     -   **sequence**
 
-        Indicates that the order of the child topics is significant. Output processors will typically link between them in order.
+        Indicates that the order of the child topics or linked resources is significant. Output processors will typically link between them in order.
 
     -   **choice**
 
@@ -70,30 +70,10 @@ The following attributes are available on this element: [universal attributes](.
 
     -   **family**
 
-        Indicates a tight grouping in which each of the referenced topics not only relates to the current topic but also relates to each other.
+        Indicates a tight grouping in which each of the referenced topics or linked resources not only relates to the current topic but also relates to each other.
 
-        **Draft comment:**Kristen J Eberlein 28 September 2022  
-        
+        For additional information on how to manage linking with `@collection-type` in maps, see [Controlling link relationships with collection-type and linking](../../archSpec/base/controlling-linking-with-attributes.md).
 
-        Here is the content from the "DITA map attributes" topic:
-
-        -   **`@collection-type`**
-
-            The `@collection-type` attribute specifies how the children of a `<topicref>` element relate to their parent and to each other. This attribute, which is set on the parent element, typically is used by processors to determine how to generate navigation links in the rendered topics. exampleFor example, a `@collection-type` value of "sequence" indicates that children of the specifying `<topicref>` element represent an ordered sequence of topics; processors might add numbers to the list of child topics or generate next/previous links for online presentation. This attribute is available in topics on the `<linklist>` and `<linkpool>` elements, where it has the same behavior. Where the `@collection-type` attribute is available on elements that cannot directly contain elements, the behavior of the attribute is undefined.
-
-        **Draft comment:**robander   
-        TO RESOLVE 13 May 2026: Make sure nothing here conflicts, and add a link from this to the architectural section
-
-        **Draft comment:**Kristen J Eberlein 28 September 2022  
-        
-
-        In the definitions of the supported values, do we want to refer to "resources" instead of "topics"? Since we specify that `@collection-type` specifies "how topics **or links** relate to each other" ...
-
-        **Draft comment:**robander   
-        TO RESOLVE 13 May 2026: Good point, no strong feeling, but we should be consistent here, we already use "topics", "child topics", "children", and "referenced topics". Maybe:
-
-        -   Start with "Specifies how child topic references or links within the current element relate to each other"? Since this applies to children and we only sort of say that in the definitions of the tokens
-        -   When describing the tokens, maybe use "referenced resources", as in "Indicates that the order of the referenced resources is not significant"
 -   **`@format` \(link-relationship attributes\)**
 
     Specifies the format of the resource that is referenced.See [The format attribute](../../archSpec/base/theformatattribute.md) for detailed information on supported values and processing implications.
@@ -124,13 +104,7 @@ The following attributes are available on this element: [universal attributes](.
 
 -   **`@keyref`**
 
-    Specifies a key name that acts as a redirectable reference based on a key definition within a map.See [Referencing a key with the keyref attribute](../../archSpec/base/thekeyrefattribute.md) for information on using this attribute.
-
-    **Draft comment:**robander   
-    The definiton above for @keyref should be synchronized with the definition in the linked section on keys.
-
-    **Draft comment:**robander   
-    TO RESOLVE 13 May 2026: Check the topic we link to and make sure this is consistent, then remove the draft comment
+    Specifies a key name that acts as an indirect reference based on a key definition within a map.See [Referencing a key with the keyref attribute](../../archSpec/base/thekeyrefattribute.md) for information on using this attribute.
 
 -   **`@keys`**
 
@@ -138,75 +112,29 @@ The following attributes are available on this element: [universal attributes](.
 
 -   **`@linking` \(common map attributes\)**
 
-    Specifies linking characteristics of a topic specific to the location of this reference in a map. If the value is not specified locally, the value might cascade from another element in the map \(for cascade rules, see [Cascading of metadata attributes in a DITA map](../../common/../archSpec/base/cascading-in-a-ditamap.md#)\).
-
-    **Draft comment:**robander Dec 28 2021  
-    The text below matches [1.3 spec text](http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part3-all-inclusive/langRef/attributes/commonMapAttributes.html#topicref-atts__linking) but I'm nervous about "cannot link" type definition. It's describing how to generate links based on the current context in the map - it's not describing what the topic itself is allowed to link to, which is how I interpret "can".
-
-    **Draft comment:**robander   
-    TO RESOLVE 13 May 2026: Yeah we should remove the can/cannot and replace with a description of the intent here... like, targetonly "The topic or resource can be the target of any context based linking, but is not meant to be updated with links related to this context."
-
-    similarly, none could be "The topic or resource does not participate in any context-based linking"
-
-    The following values are valid:
-
-    -   **targetonly**
-
-        A topic can only be linked to and cannot link to other topics.
-
-    -   **sourceonly**
-
-        A topic cannot be linked to but can link to other topics.
-
-    -   **normal**
-
-        A topic can be linked to and can link to other topics. Use this to override the linking value of a parent topic.
+    Specifies linking characteristics of a topic specific to the location of this reference in a map. If the value is not specified locally, the value might cascade from another element in the map \(for cascade rules, see [Cascading of metadata attributes in a DITA map](../../common/../archSpec/base/cascading-in-a-ditamap.md#)\). The following values are valid:
 
     -   **none**
 
-        A topic cannot be linked to or link to other topics.
+        The referenced topic is ignored for the puposes of calculating links.
+
+    -   **normal**
+
+        The referenced topic can be linked to and can link to other topics.
+
+    -   **sourceonly**
+
+        The referenced topic will link to other topics, but links should not be generated to this topic.
+
+    -   **targetonly**
+
+        The referenced topic will be linked to, but links should not be generated from this topic to others.
 
     -   **-dita-use-conref-target**
 
         See [Using the -dita-use-conref-target value](../../common/../archSpec/base/ditauseconreftarget.md) for more information.
 
-    **Draft comment:**Kristen J Eberlein 28 September 2022  
-    
-
-    Here is the content from the "DITA map attributes" topic:
-
-    -   **`@linking`**
-
-        By default, the relationships between the topics that are referenced in a map are reciprocal:
-
-        -   Child topics link to parent topics and vice versa.
-        -   Next and previous topics in a sequence link to each other.
-        -   Topics in a family link to their sibling topics.
-        -   Topics referenced in the table cells of the same row in a relationship table link to each other. A topic referenced within a table cell does not \(by default\) link to other topics referenced in the same table cell.
-        This behavior can be modified by using the `@linking` attribute, which enables an author or information architect to specify how a topic participates in a relationship. The following values are valid:
-
-        -   **`linking="none"`**
-
-            Specifies that the topic does not exist in the map for the purposes of calculating links.
-
-        -   **`linking="sourceonly"`**
-
-            Specifies that the topic will link to its related topics but not vice versa.
-
-        -   **`linking="targetonly"`**
-
-            Specifies that the related topics will link to it but not vice versa.
-
-        -   **`linking="normal"`**
-
-            Default value. It specifies that linking will be reciprocal \(the topic will link to related topics, and they will link back to it\).
-
-        Authors also can create links directly in a topic by using the `<xref>` or `<link>` elements, but in most cases map-based linking is preferable, because links in topics create dependencies between topics that can hinder reuse.
-
-        Note that while the relationships between the topics that are referenced in a map are reciprocal, the relationships merely *imply* reciprocal links in generated output that includes links. The rendered navigation links are a function of the presentation style that is determined by the processor.
-
-    **Draft comment:**robander   
-    TO RESOLVE 13 May 2026: Ensure there is nothing conflicting, and add a link from here to the more architectural info that gives all the details
+    For additional information on how to manage linking with `@linking`, see [Controlling link relationships with collection-type and linking](../../archSpec/base/controlling-linking-with-attributes.md) and [`@linking`](../../archSpec/base/ditamap-attributes.md#linking) in the DITA Map attributes overview.
 
 -   **`@processing-role` \(common map attributes\)**
 
