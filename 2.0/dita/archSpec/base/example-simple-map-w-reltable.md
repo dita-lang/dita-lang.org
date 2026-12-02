@@ -33,17 +33,17 @@ The following example contains the markup for a simple relationship table:
 </map>
 ```
 
-A DITA-aware tool might represent the relationship table graphically:
+A DITA-aware editing tool might represent the relationship table graphically:
 
-<table><thead><tr><th align="left" id="d271337e34">
+<table><thead><tr><th align="left" id="d271107e34">
 
 type="concept"
 
-</th><th align="left" id="d271337e37">
+</th><th align="left" id="d271107e37">
 
 type="task"
 
-</th><th align="left" id="d271337e40">
+</th><th align="left" id="d271107e40">
 
 type="reference"
 
@@ -61,19 +61,19 @@ C1
  C2
 
 </td></tr></tbody>
-</table>When the output is generated, the topics contain the following linkage:
+</table>When the content is rendered, a processor that renders these relationships as links would generate the following links based on the sample markup:
 
--   **A**
+-   **Topic A**
 
-    Links to B, C1, and C2
+    The topic has generated links to B, C1, and C2
 
--   **B**
+-   **Topic B**
 
-    Links to A, C1, and C2
+    The topic has generated links to A, C1, and C2
 
--   **C1, C2**
+-   **Topics C1 and C2**
 
-    Links to A and B
+    Each topic links to A and B
 
 
 **Parent topic:**[Examples of DITA maps](../../archSpec/base/example-ditamaps.md)

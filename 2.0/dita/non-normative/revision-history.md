@@ -6,19 +6,19 @@ author: OASIS DITA Technical Committee
 
 The following table contains information about revisions to this document.
 
-<table><thead><tr><th align="left" id="d253391e26">
+<table><thead><tr><th align="left" id="d253156e26">
 
 Revision
 
-</th><th align="left" id="d253391e30">
+</th><th align="left" id="d253156e30">
 
 Date
 
-</th><th align="left" id="d253391e34">
+</th><th align="left" id="d253156e34">
 
 Editor
 
-</th><th align="left" id="d253391e38">
+</th><th align="left" id="d253156e38">
 
 Description of changes
 

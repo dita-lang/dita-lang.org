@@ -2,9 +2,16 @@
 author: [OASIS DITA Technical Committee, OASIS DITA Technical Committee]
 ---
 
-# Alternative titles
+# Using alternative titles
 
 This topic contains examples of alternative titles moved from the `<titlealt>` topic. It needs editing and to be restructured.
+
+**Draft comment:**robander   
+Adding a draft comment to ensure this topic is caught when looking for final items to resolve, the short desc says that this topic needs to be edited and restructured. Suggested organization:
+
+-   This topic, with rules for processing / precedence
+-   Example section
+    -   Each of the examples go in here, in separate topics
 
 ## Custom title roles
 
@@ -160,7 +167,7 @@ The resolved titles would look something like this:
 
 That is, the "local" alternative titles come before those pulled from the key reference. In cases where only a single alternative title of a given role can be used, the first takes precedence, so the `navigation` title from the key reference has no effect.
 
-**Parent topic:**[Navigation](../../archSpec/base/navigation.md)
+**Parent topic:**[Alternative titles](../../archSpec/base/alternative-title-overview.md)
 
 **Related information**  
 

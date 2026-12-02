@@ -6,7 +6,7 @@ author: OASIS DITA Technical Committee
 
 In this scenario, a simple map establishes basic hierarchical and relationship table links. The `@collection-type` and `@linking` attributes are then added to modify how links are generated.
 
-The following example illustrates how linkage is defined in a DITA map:
+The following example illustrates how link relationships are defined in a DITA map:
 
 ```
 <topicref href="A.dita" collection-type="sequence">
@@ -21,29 +21,20 @@ The following example illustrates how linkage is defined in a DITA map:
 </reltable>
 ```
 
-When the output is generated, the topics contain the following linkage. Sequential \(next/previous\) links between A1 and A2 are present because of the `@collection-type` attribute on the parent:
+When the content is rendered, a processor that renders these relationships as links would generate the following links based on the sample markup. Sequential next and previous links between A1 and A2 are present because of the `@collection-type` attribute on the parent:
 
--   **A**
+-   **Topic A**
+    -   The topic has generated child links to A1 and A2.
+    -   The topic has a generated link to the related topic B.
+-   **Topic A1**
+    -   The topic has a generated parent link to A.
+    -   The topic has a generated link to A2 as the next topic in a sequence.
+-   **Toipc A2A2**
+    -   The topic has a generated parent link to A.
+    -   The topic has a generated link to A1 as the previous topic in a sequence.
+-   **Topic B**
 
-    Links to A1, A2 as children
-
-    Links to B as related
-
--   **A1**
-
-    Links to A as a parent
-
-    Links to A2 as next in the sequence
-
--   **A2**
-
-    Links to A as a parent
-
-    Links to A1 as previous in the sequence
-
--   **B**
-
-    Links to A as related
+    The topic has a generated link to the related topic B.
 
 
 The following example illustrates how setting the `@linking` attribute can change the default behavior:
@@ -62,31 +53,21 @@ The following example illustrates how setting the `@linking` attribute can chang
 </reltable>
 ```
 
-When the output is generated, the topics contain the following linkage:
+When the content is rendered, a processor that renders these relationships as links would generate the following links based on the sample markup.
 
--   **A**
+-   **Topic A**
+    -   The topic has generated child links to A1 and A2.
+    -   The topic does **not** have a generated link to B. The child link and the relationship-table link are each suppressed due to the `@linking` attribute.
+-   **Topic A1**
+    -   The topic has a generated parent link to A.
+    -   The topic has a generated link to A2 as the next topic in a sequence.
+    -   The topic does **not** have a generated link to B as the previous topic. That link is suppressed due to the `@linking` attribute on the reference to B.
+-   **Topic A2**
+    -   The topic has a generated parent link to A.
+    -   The topic has a generated link to A1 as the previous topic in a sequence.
+-   **Topic B**
 
-    Links to A1, A2 as children
-
-    Does not link to B as a child or related topic
-
--   **A1**
-
-    Links to A as a parent
-
-    Links to A2 as next in the sequence
-
-    Does not link to B as previous in the sequence
-
--   **A2**
-
-    Links to A as a parent
-
-    Links to A1 as previous in the sequence
-
--   **B**
-
-    Links to A as a related topic
+    The topic has a generated link to the related topic B.
 
 
 **Parent topic:**[Examples of DITA maps](../../archSpec/base/example-ditamaps.md)

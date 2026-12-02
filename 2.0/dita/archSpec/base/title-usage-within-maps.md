@@ -18,11 +18,15 @@ Map authors use titles to label maps and map structures. Some of these titles ar
 
 -   **`<titlealt>` within the `<topicmeta>` element**
 
-    Alternative titles can appear inside of `<topicmeta>` for both `<map>`, `<topicref>`, and some relationship table elements. The behavior of alternative titles is governed by the rules laid out in [titlealt](../../langRef/base/titlealt.md).
+    Alternative titles can appear inside of `<topicmeta>` for both `<map>`, `<topicref>`, and some relationship table elements. The behavior of alternative titles is governed by the rules laid out in [titlealt](../../langRef/base/titlealt.md). Exceptions to this processing for the `<topicgroup>` element are specified in [topicgroup](../../langRef/base/topicgroup.md).
 
 -   **`<title>` within `<reltable>`**
 
     See [reltable](../../langRef/base/reltable.md) for information about titles inside of relationship tables.
+
+-   **`<title>` within `<relcolspec>`**
+
+    See [relcolspec](../../langRef/base/relcolspec.md) for information about titles inside of relationship table column headers.
 
 
 **Parent topic:**[DITA maps and their usage](../../archSpec/base/dita-maps-and-their-usage.md)
@@ -30,5 +34,5 @@ Map authors use titles to label maps and map structures. Some of these titles ar
 **Related information**  
 
 
-[Alternative titles](../../archSpec/base/alternative-titles.md)
+[Using alternative titles](../../archSpec/base/alternative-titles.md)
 

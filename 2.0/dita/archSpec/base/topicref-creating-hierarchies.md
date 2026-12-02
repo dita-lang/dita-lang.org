@@ -28,7 +28,7 @@ When processors derive navigation from a map, they use both the hierarchical pos
 **Related information**  
 
 
-[Table of contents](../../archSpec/base/table-of-contents.md)
+[Creating a table of contents based on map hierarchy](../../archSpec/base/table-of-contents.md)
 
 [related-links](../../langRef/base/related-links.md)
 

@@ -4,7 +4,7 @@ title: 'The format attribute'
 description: 'The format attribute identifies the format of the referenced resource.'
 index: '../../toc.html'
 notices: '../../resources/oasis-notices.html'
-commit: '220b1264cdc01e6f15058f2ba213ce235ecf1e4c'
+commit: 'f0c888d85d3bbe37c72e439ff949ad6d024bb4c3'
 repository: 'oasis-tcs/dita'
 classes: ''
 ---
@@ -70,26 +70,25 @@ classes: ''
     <p class="p">If no value is explicitly specified for the <code class="keyword markupname xmlatt">@format</code>
       attribute, the following precedence rules apply:</p>
     <ol class="ol">
-      <li class="li">If the <code class="keyword markupname xmlatt">@format</code> attribute is specified on a containing element within the
-        map or within the related-links section of <span style="color:red;" class="ph">a topic</span>, the value
-        cascades from the closest containing element.</li>
-      <li class="li">If a value for the <code class="keyword markupname xmlatt">@format</code> attribute does not
-        cascade, the processing default is used. The processing default for
-        the <code class="keyword markupname xmlatt">@format</code> attribute is determined by inspecting
-        the value of the <code class="keyword markupname xmlatt">@href</code> attribute:<ol class="ol" type="a">
-          <li class="li">If the <code class="keyword markupname xmlatt">@href</code> attribute specifies a file
-            extension, the processing default for the
-              <code class="keyword markupname xmlatt">@format</code> attribute is that extension, after
-            conversion to lower-case and with no leading period. The only
-            exception to this is if the extension is
-              <span class="ph filepath">.xml</span>, in which case the default value
-            for <code class="keyword markupname xmlatt">@format</code> is <span class="keyword">dita</span>.</li>
-          <li class="li">If there is no file extension, but the <code class="keyword markupname xmlatt">@href</code>
-            value is an absolute URI whose scheme is
-              <span class="keyword">http</span> or <span class="keyword">https</span>, then the
-            processing default is <span class="keyword">html</span>.</li>
-          <li class="li">In all other cases where no file extension is available, the
-            processing default is <span class="keyword">dita</span>.</li>
+      <li class="li">For references in a map, the rules specified in <a class="xref" href="processing-cascading-attributes-in-a-map.html" title="Certain rules apply to processors when they process cascading attributes in a map.">Processing cascading attributes in a map</a> are used to determine the effective value of the <code class="keyword markupname xmlatt">@format</code> attribute. If
+        the rules result in a processor-supplied default, see the following steps to determine the
+        default.</li>
+      <li class="li">For references in a <code class="keyword markupname xmlelement">&lt;related-links&gt;</code> element within <span style="color:red;" class="ph">a topic</span>, use applicable rules from the same set of cascading rules to
+        allow <code class="keyword markupname xmlatt">@format</code> to cascade from containing elements up to and including the
+          <code class="keyword markupname xmlelement">&lt;related-links&gt;</code> element. If a processor-supplied default is
+        required, see the next step to determine the default.</li>
+      <li class="li">When a processor-supplied default is used for <code class="keyword markupname xmlatt">@format</code>, the value is
+        determined by inspecting the value of the <code class="keyword markupname xmlatt">@href</code> attribute:<ol class="ol" type="a">
+          <li class="li">If the <code class="keyword markupname xmlatt">@href</code> attribute specifies a file extension, the processing
+            default for the <code class="keyword markupname xmlatt">@format</code> attribute is that extension, after conversion to
+            lower-case and with no leading period. The only exception to this is if the extension is
+              <span class="ph filepath">.xml</span>, in which case the default value for <code class="keyword markupname xmlatt">@format</code>
+            is <span class="keyword">dita</span>.</li>
+          <li class="li">If there is no file extension, but the <code class="keyword markupname xmlatt">@href</code> value is an absolute URI
+            whose scheme is <span class="keyword">http</span> or <span class="keyword">https</span>, then the processing
+            default is <span class="keyword">html</span>.</li>
+          <li class="li">In all other cases where no file extension is available, the processing default is
+              <span class="keyword">dita</span>.</li>
         </ol></li>
     </ol>
     

@@ -51,19 +51,19 @@ The following list explains the headers for the columns:
 
 The following table contains information about elements that are available within topics. Some elements are also available in DITA maps.
 
-<table id="simpletable_body"><thead><tr><th align="left" id="d248425e254">
+<table id="simpletable_body"><thead><tr><th align="left" id="d248190e254">
 
 Element name
 
-</th><th align="left" id="d248425e258">
+</th><th align="left" id="d248190e258">
 
 Block/inline \(translation\)
 
-</th><th align="left" id="d248425e262">
+</th><th align="left" id="d248190e262">
 
 Translatable content?
 
-</th><th align="left" id="d248425e266">
+</th><th align="left" id="d248190e266">
 
 Notes
 

@@ -4,7 +4,7 @@ title: 'Controlling link relationships with collection-type and linking'
 description: 'In DITA maps, the collection-type and linking attributes can be used to modify default linking behavior and to make implied relationships explicit.'
 index: '../../toc.html'
 notices: '../../resources/oasis-notices.html'
-commit: '8fbb59787dd961d64e970f176da4635283b0ee86'
+commit: 'f0c888d85d3bbe37c72e439ff949ad6d024bb4c3'
 repository: 'oasis-tcs/dita'
 classes: ''
 ---
@@ -30,9 +30,10 @@ classes: ''
             links, suppress participation in relationship calculations, or constrain linking
             direction for supporting resources. <span class="ph example">For example, using the
                 value <span class="keyword">none</span> indicates that no links should be generated to or from
-                the resource, while <span class="keyword">targetonly</span> indicates that a processor can
-                generate links to the referenced topic but should not generate links from that topic
-                to other resources.</span></p>
+                the resource based on that <code class="keyword markupname xmlelement">&lt;topicref&gt;</code>, while
+                    <span class="keyword">targetonly</span> indicates that a processor can use that
+                    <code class="keyword markupname xmlelement">&lt;topicref&gt;</code> to generate links to the referenced topic but
+                should not use it to generate links from that topic to other resources.</span></p>
         <div class="example non-normative" id="using-collection-type-and-linking-in-maps__example-explicit-control-of-sequence-and-link-direction"><h2 class="title sectiontitle">Example: Explicit control of sequence and link direction</h2><p class="non-normative-label">This section is non-normative.</p>
             
             <p class="p">In the following example, the first branch explicitly declares an ordered sequence. A

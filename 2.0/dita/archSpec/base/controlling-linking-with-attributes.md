@@ -10,7 +10,7 @@ DITA map structures imply relationships among referenced topics, which many proc
 
 The `@collection-type` attribute specifies how child topic references of a map branch relate to each other. This enables authors to make relationship intent explicit in the map, rather than relying on processor defaults. exampleFor example, the value sequence can indicate ordered progression, while `family` can indicate that all sibling topics within that branch are related.
 
-The `@linking` attribute controls how a topic references participate in map-based relationships. Authors can use these values to prevent undesired reciprocal links, suppress participation in relationship calculations, or constrain linking direction for supporting resources. exampleFor example, using the value none indicates that no links should be generated to or from the resource, while targetonly indicates that a processor can generate links to the referenced topic but should not generate links from that topic to other resources.
+The `@linking` attribute controls how a topic references participate in map-based relationships. Authors can use these values to prevent undesired reciprocal links, suppress participation in relationship calculations, or constrain linking direction for supporting resources. exampleFor example, using the value none indicates that no links should be generated to or from the resource based on that `<topicref>`, while targetonly indicates that a processor can use that `<topicref>` to generate links to the referenced topic but should not use it to generate links from that topic to other resources.
 
 ## Example: Explicit control of sequence and link direction
 
