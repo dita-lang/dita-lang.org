@@ -6,7 +6,7 @@ author: [OASIS DITA Technical Committee, OASIS DITA Technical Committee]
 
 When specialized `<topicref>` elements reference a map, they might imply a semantic role for the referenced content. The `@impose-role` attribute provides a mechanism to declare that such references impose their original role on referenced content.
 
-In many cases the `<topicref>` element is specialized in order to create a specific role for the reference. exampleFor example, the `<keydef>` element creates a new role for the reference, but does not create a role for the target of the reference. In other cases, the element is specialized to create a role for the target of the reference. exampleFor example, in the Bookmap specialization from the DITA Technical Communication specializations, the `<chapter>` element creates a role for the target of the reference: it declares that the referenced content is a chapter in the context of this map.
+In many cases the `<topicref>` element is specialized in order to create a specific role for the reference. exampleFor example, the `<keydef>` element creates a new role for the reference, but does not create a role for the target of the reference. In other cases, the element is specialized to create a role for the target of the reference. exampleFor example, in the Bookmap specialization from the DITA Technical Content specification, the `<chapter>` element creates a role for the target of the reference: it declares that the referenced content is a chapter in the context of this map.
 
 The declaration of roles can be harder to follow when the target of a reference is a map or branch of a map. In such cases, a `<topicref>` element can reference a map, which in turn references content. When resolving those references, processors need to know which roles created by the `<topicref>` elements need to be preserved for the content.
 
@@ -26,7 +26,7 @@ In some cases, preserving the role of a referencing element might result in out-
 
 ## Defining a fixed role for a specialized element
 
-In the Bookmap specialization from the OASIS DITA Technical Communications specializations, the `<chapter>` element creates a role for the referenced topic. In many contexts \(such as a PDF version of the map\), this will result in special formatting that identifies the topic as the start of a chapter.
+In the Bookmap specialization from the OASIS DITA Technical Content specification, the `<chapter>` element creates a role for the referenced topic. In many contexts \(such as a PDF version of the map\), this will result in special formatting that identifies the topic as the start of a chapter.
 
 When a chapter element refers to another map, topic references in that other map need to be treated as chapters in order to retain the structure of the book. The `@impose-role` attribute is set to a fixed value of impose, which lets processors know that the role needs to be preserved for content in the other map.
 
