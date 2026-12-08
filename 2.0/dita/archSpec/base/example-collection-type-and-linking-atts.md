@@ -29,12 +29,12 @@ When the content is rendered, a processor that renders these relationships as li
 -   **Topic A1**
     -   The topic has a generated parent link to A.
     -   The topic has a generated link to A2 as the next topic in a sequence.
--   **Toipc A2A2**
+-   **Toipc A2**
     -   The topic has a generated parent link to A.
     -   The topic has a generated link to A1 as the previous topic in a sequence.
 -   **Topic B**
 
-    The topic has a generated link to the related topic B.
+    The topic has a generated link to the related topic A.
 
 
 The following example illustrates how setting the `@linking` attribute can change the default behavior:
@@ -66,9 +66,8 @@ When the content is rendered, a processor that renders these relationships as li
     -   The topic has a generated parent link to A.
     -   The topic has a generated link to A1 as the previous topic in a sequence.
 -   **Topic B**
-
-    The topic has a generated link to the related topic B.
-
+    -   The topic does **not** have a generated parent link to A or link to A1 as the next topic. Each of those are suppressed due to the `@linking` attribute on the initial reference to topic B.
+    -   The topic has a generated link to the related topic A.
 
 **Parent topic:**[Examples of DITA maps](../../archSpec/base/example-ditamaps.md)
 

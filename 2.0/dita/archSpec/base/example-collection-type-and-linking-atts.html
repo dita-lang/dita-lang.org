@@ -4,7 +4,7 @@ title: 'Example: How the collection-type and linking attributes determine links'
 description: 'In this scenario, a simple map establishes basic hierarchical and relationship table links. The collection-type and linking attributes are then added to modify how links are generated.'
 index: '../../toc.html'
 notices: '../../resources/oasis-notices.html'
-commit: 'f0c888d85d3bbe37c72e439ff949ad6d024bb4c3'
+commit: '454d26994e3590fecd265784e977781b39f519e8'
 repository: 'oasis-tcs/dita'
 classes: ''
 ---
@@ -54,7 +54,7 @@ classes: ''
         </dd>
    
    
-    <dt class="dt dlterm">Toipc A2A2</dt>
+    <dt class="dt dlterm">Toipc A2</dt>
     <dd class="dd">
           <ul class="ul" id="concept_czm_brv_vr__ul_oyg_dcq_klc">
             <li class="li">The topic has a generated parent link to A.</li>
@@ -64,7 +64,7 @@ classes: ''
    
    
     <dt class="dt dlterm">Topic B</dt>
-    <dd class="dd">The topic has a generated link to the related topic B.</dd>
+    <dd class="dd">The topic has a generated link to the related topic A.</dd>
    
   </dl>
   <p class="p">The following example illustrates how setting the <code class="keyword markupname xmlatt">@linking</code> attribute can change
@@ -120,7 +120,14 @@ classes: ''
    
    
     <dt class="dt dlterm">Topic B</dt>
-        <dd class="dd">The topic has a generated link to the related topic B.</dd>
+        <dd class="dd">
+          <ul class="ul" id="concept_czm_brv_vr__ul_sks_z3h_mlc">
+            <li class="li">The topic does <strong class="ph b">not</strong> have a generated parent link to A or link to A1 as the
+              next topic. Each of those are suppressed due to the <code class="keyword markupname xmlatt">@linking</code> attribute
+              on the initial reference to topic B.</li>
+            <li class="li">The topic has a generated link to the related topic A.</li>
+          </ul>
+        </dd>
    
   </dl>
  </div>
