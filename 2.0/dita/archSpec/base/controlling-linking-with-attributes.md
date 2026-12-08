@@ -1,5 +1,5 @@
 ---
-author: [OASIS DITA Technical Committee, OASIS DITA Technical Committee]
+author: [OASIS DITA Technical Committee, OASIS DITA Technical Committee, OASIS DITA Technical Committee]
 ---
 
 # Controlling link relationships with `@collection-type` and `@linking`
@@ -44,4 +44,9 @@ In the following example, the first branch explicitly declares an ordered sequen
 ```
 
 **Parent topic:**[DITA maps and their usage](../../archSpec/base/dita-maps-and-their-usage.md)
+
+**Related information**  
+
+
+[Example: How the collection-type and linking attributes determine links](../../archSpec/base/example-collection-type-and-linking-atts.md)
 

@@ -10,15 +10,15 @@ The OASIS DITA Technical Committee uses certain conventions for the names of XML
 
 The DITA Technical Committee uses certain file-naming conventions for DTD-based specialization modules. While the grammar files shipped with DITA 2.0 do not include domain constraint or expansion modules, we suggest conventions for those modules also.
 
-<table><thead><tr><th align="left" id="d261184e39">
+<table><thead><tr><th align="left" id="d261181e39">
 
 Module type
 
-</th><th align="left" id="d261184e43">
+</th><th align="left" id="d261181e43">
 
 File name
 
-</th><th align="left" id="d261184e47">
+</th><th align="left" id="d261181e47">
 
 Example
 
@@ -109,15 +109,15 @@ where:
 
 The DITA Technical Committee uses certain file-naming conventions for RNG-based specialization modules. While the grammar files shipped with DITA 2.0 do not include domain constraint or expansion modules, we suggest conventions for those modules also.
 
-<table><thead><tr><th align="left" id="d261184e265">
+<table><thead><tr><th align="left" id="d261181e265">
 
 Module type
 
-</th><th align="left" id="d261184e269">
+</th><th align="left" id="d261181e269">
 
 File name
 
-</th><th align="left" id="d261184e273">
+</th><th align="left" id="d261181e273">
 
 Example
 

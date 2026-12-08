@@ -8,15 +8,15 @@ The DITA architect wants to add some extension modules to the document-type shel
 
 The following table lists the constraint module and the extension modules that the DITA architect wants to integrate into the document-type shell for topic.
 
-<table><thead><tr><th align="left" id="d239871e28">
+<table><thead><tr><th align="left" id="d239866e28">
 
 Type of element configuration
 
-</th><th align="left" id="d239871e31">
+</th><th align="left" id="d239866e31">
 
 File name
 
-</th><th align="left" id="d239871e34">
+</th><th align="left" id="d239866e34">
 
 What it does
 

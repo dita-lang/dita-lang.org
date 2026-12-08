@@ -1,5 +1,5 @@
 ---
-author: OASIS DITA Technical Committee
+author: [OASIS DITA Technical Committee, OASIS DITA Technical Committee]
 ---
 
 # Example: How the `@collection-type` and `@linking` attributes determine links
@@ -70,4 +70,9 @@ When the content is rendered, a processor that renders these relationships as li
     -   The topic has a generated link to the related topic A.
 
 **Parent topic:**[Examples of DITA maps](../../archSpec/base/example-ditamaps.md)
+
+**Related information**  
+
+
+[Controlling link relationships with collection-type and linking](../../archSpec/base/controlling-linking-with-attributes.md)
 

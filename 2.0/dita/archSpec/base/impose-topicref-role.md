@@ -138,8 +138,5 @@ Because the `<chapter>` element is defined with a fixed value of impose for the 
 </bookmap>
 ```
 
--   **[Example: How topicref roles are imposed on referenced maps](../../archSpec/base/example-impose-topicref-roles.md)**  
-In this scenario, a specialized `<topicref>` element references content in another map.
-
 **Parent topic:**[DITA maps and their usage](../../archSpec/base/dita-maps-and-their-usage.md)
 

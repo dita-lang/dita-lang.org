@@ -8,15 +8,15 @@ The DITA specification contains a starter set of document-type shells. These doc
 
 The following table lists the document-type shells that are included in the base DITA edition and the domains that are integrated into them.
 
-<table><thead><tr><th align="left" id="d225458e32">
+<table><thead><tr><th align="left" id="d225447e32">
 
 Document-type shell
 
-</th><th align="left" id="d225458e36">
+</th><th align="left" id="d225447e36">
 
 Domains included
 
-</th><th align="left" id="d225458e40">
+</th><th align="left" id="d225447e40">
 
 Domains NOT included
 
