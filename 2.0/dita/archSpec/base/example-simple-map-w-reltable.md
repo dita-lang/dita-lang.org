@@ -35,15 +35,15 @@ The following example contains the markup for a simple relationship table:
 
 A DITA-aware editing tool might represent the relationship table graphically:
 
-<table><thead><tr><th align="left" id="d271123e34">
+<table><thead><tr><th align="left" id="d272007e34">
 
 type="concept"
 
-</th><th align="left" id="d271123e37">
+</th><th align="left" id="d272007e37">
 
 type="task"
 
-</th><th align="left" id="d271123e40">
+</th><th align="left" id="d272007e40">
 
 type="reference"
 

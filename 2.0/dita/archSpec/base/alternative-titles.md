@@ -2,170 +2,43 @@
 author: [OASIS DITA Technical Committee, OASIS DITA Technical Committee]
 ---
 
-# Using alternative titles
+# Processing alternative titles
 
-This topic contains examples of alternative titles moved from the `<titlealt>` topic. It needs editing and to be restructured.
+Alternative titles can be specified in topics, maps, and key definitions. Title roles, precedence, and fallback rules determine which title is used in each context.
 
-**Draft comment:**robander   
-Adding a draft comment to ensure this topic is caught when looking for final items to resolve, the short desc says that this topic needs to be edited and restructured. Suggested organization:
+## Title roles
 
--   This topic, with rules for processing / precedence
--   Example section
-    -   Each of the examples go in here, in separate topics
+The roles of an alternative title are specified by the `@title-role` attribute. Multiple roles can be specified, separated by white space. An alternative title specifies at least one role. Other tokens for the `@title-role` attribute can be defined for specific purposes.
 
-## Custom title roles
+The processing of an alternative title depends on its roles. The roles defined by the base DITA specification are `linking`, `navigation`, `search`, `subtitle`, and `hint`. The meanings of these roles and the processing expectations for unrecognized roles are defined in [titlealt](../../langRef/base/titlealt.md).
 
-A content architect could create a Topic specialization with custom `<titlealt>` specializations called `<windowtitle>` and `<breadcrumbtitle>`. These specializations specify default `@title-role` values of `window` and `breadcrumb`, respectively, so that authors do not have to specify those roles explicitly. Content using these specializations could look like the following.
+The base DITA vocabulary contains an alternative titles domain with convenience elements that are equivalent to `<titlealt>` elements with the `@title-role` attribute set to a particular role. Processors apply the same rules to these convenience elements and other specializations of `<titlealt>`.
 
-```
-<helpTopic id="topic167">
-  <title>Doing the Thing in the Place where the Stuff Is</title>
-  <prolog>
-    <windowtitle>Doing Things</windowtitle>
-    <breadcrumbtitle>Things</breadcrumbtitle>
-  </prolog>
-  <!-- ... -->
-</helpTopic>
-```
+Some roles might not be meaningful in certain contexts. For example, a navigation title is not meaningful in the context of a `<topicgroup>` element, since the element is not part of the navigation structure of a publication. See [topicgroup](../../langRef/base/topicgroup.md) for more information about titles in that element.
 
-They could also incorporate these elements into their map document type shell, enabling map authors to override the values in topics.
+## Resolving alternative titles through key references
 
-```
-<topicref href="topic167.dita">
-  <topicmeta>
-    <breadcrumbtitle>Thing Doing</breadcrumbtitle>
-  </topicmeta>
-</topicref>
-```
+When a topic reference uses the `@keyref` attribute, processors resolve the key reference before combining the alternative titles from the topic reference with those in the referenced topic. For information about resolving intermediate key references and combining metadata, see [Processing key references on topicref elements](processing-keyref-on-topicref.md).
 
-## Navigation titles and precedence
+Alternative titles specified directly on the key-referencing element come before those supplied by the key definition. In cases where only a single alternative title of a given role can be used, the first takes precedence. A title supplied by the key definition remains available for any roles that are not overridden by locally specified titles.
 
-Move to archSpec
+## Combining map and topic alternative titles
 
-Consider the following series of topic references:
+When used in the `<topicmeta>` of a root `<map>` element, an alternative title applies to the map itself. When used inside a `<topicref>` element, an alternative title applies to the resource that is referenced by the `<topicref>` element.
 
-```
-<topicref href="topics.dita#one"/>
-<topicref href="topics.dita#two">
-  <topicmeta>
-    <titlealt title-role="navigation">Topic Two (Map navigation title)</titlealt>
-  </topicmeta>
-</topicref>
-<topicref href="topics.dita#three">
-  <topicmeta>
-    <titlealt title-role="linking">Topic Three (Map linking title)</titlealt>
-  </topicmeta>
-</topicref>
-<topicref href="topics.dita#four">
-  <topicmeta>
-    <titlealt title-role="linking">Topic Four (Map linking title)</titlealt>
-  </topicmeta>
-</topicref>
-```
+When the referenced resource is a DITA topic, any alternative titles from the `<topicref>` element are merged with those authored directly in the topic. Alternative titles from the topic reference take higher priority for the same role. When an alternative title in the topic specifies additional roles that are not overridden by the map, those roles are preserved.
 
-Here is the ditabase document containing those topics:
+The merged alternative titles apply to the particular occurrence of the topic reference. Alternative titles do not cascade to child topic references, and alternative titles specified for a root map do not apply to all the topics referenced in the map. For information about how map metadata applies to topics, see [Reconciling topic and map metadata elements](reconciling-topic-and-map-metadata.md).
 
-```
-<dita>
-  <topic id="one">
-    <title>Topic One</title>
-  </topic>
-  <topic id="two">
-    <title>Topic Two</title>
-    <prolog>
-      <titlealt title-role="navigation">Topic Two (Topic navigation title)</titlealt>
-    </prolog>
-  </topic>
-  <topic id="three">
-    <title>Topic Three</title>
-  </topic>
-  <topic id="four">
-    <title>Topic Four</title>
-    <prolog>
-      <titlealt title-role="navigation">Topic Four (Topic navigation title)</titlealt>
-    </prolog>
-  </topic>
-</dita>
-```
+## Selecting titles by role
 
-The resulting navigation structure would be as follows:
+Processors select titles from the combined alternative titles according to the role needed for the current context. In cases where only a single alternative title of a given role can be used, the first alternative title that specifies that role takes precedence.
 
-1.  **Topic One** - The navigation title is pulled from the title of the topic, since neither the map nor the topic specify a navigation title.
-2.  **Topic Two \(Map navigation title\)** - The navigation title comes from the map, as its navigation title takes precedence over that in the topic.
-3.  **Topic Three \(Map linking title\)** - The navigation title comes from the map, which serves as the fallback for navigation titles when no `navigation` alternative title is provided.
-4.  **Topic Four \(Topic navigation title\)** - The navigation title comes from the topic. Even though the map specifies a `<titlealt>` with a role of `linking`, and normally maps take precedence, a `linking` alternative title is only used for navigation when there is no `navigation` alternative title available. In this case, the one from the topic is present, and is therefore used. To override the topic's navigation title in this case, the topic reference would have to explicitly provide a `navigation` alternative title. The `linking` title in the map still applies as the resource's linking title, just not its navigation title.
+Selection is performed separately for each role. A single alternative title can specify multiple roles. If one of those roles is overridden by an earlier alternative title, the other roles remain available.
 
-## Example: Reconciling Map and Topic Alternative Titles
+As described in [titlealt](../../langRef/base/titlealt.md), if no alternative title is available for the `navigation` or `search` role, the `linking` alternative title is used as the fallback.
 
-A `<topicref>` contains the following titles:
-
-```
-<topicref href="topic.dita">
-  <topicmeta>
-    <titlealt title-role="breadcrumbTitle">Doin' Stuff</titlealt>
-    <titlealt title-role="longTitle">That thing you do when there's stuff that needs doing.</titlealt>
-  </topicmeta>
-</topicref>
-```
-
-The referenced topic has the following prolog:
-
-```
-<prolog>
-  <titlealt title-role="subtitle">Doing Stuff</titlealt>
-  <titlealt title-role="breadcrumbTitle flipbookTitle">Stuff</titlealt>
-</prolog>
-```
-
-During processing, the two sets of elements will be concatenated together \(logically, if not physically\), with the map's elements coming first:
-
-```
-<titlealt title-role="breadcrumbTitle">Doin' Stuff</titlealt>
-<titlealt title-role="longTitle">That thing you do when there's stuff that needs doing.</titlealt>
-<titlealt title-role="subtitle">Doing Stuff</titlealt>
-<titlealt title-role="breadcrumbTitle flipbookTitle">Stuff</titlealt>
-```
-
-Note that `breadcrumbTitle` is specified in both the map and the topic, and the map's value takes precedence. However, that same alternative title in the topic specifies an additional role of `flipbookTitle`, which is not overridden by the map, and so should be preserved.
-
-The equivalent merged alternative titles, with duplicates removed, would look as follows.
-
-```
-<titlealt title-role="breadcrumbTitle">Doin' Stuff</titlealt>
-<titlealt title-role="longTitle">That thing you do when there's stuff that needs doing.</titlealt>
-<titlealt title-role="subtitle">Doing Stuff</titlealt>
-<titlealt title-role="flipbookTitle">Stuff</titlealt>
-```
-
-## Keyrefs and alternative titles
-
-Move to archSpec. Content of &lt;titlealt&gt; needs to change; it's backwards.
-
-Consider the following two topic references:
-
-```
-<topicref keys="a">
-  <topicmeta>
-    <titlealt title-role="linking">Linking Title from Keyref</titlealt>
-    <titlealt title-role="navigation">Navigation Title from Keyref</titlealt>
-  </topicmeta>
-</topicref>
-<topicref keyref="a">
-  <topicmeta>
-    <titlealt title-role="navigation">Navigation Title</titlealt>
-  </topicmeta>
-</topicref>
-```
-
-The resolved titles would look something like this:
-
-```
-<titlealt title-role="navigation">Navigation Title</titlealt>
-<titlealt title-role="linking">Linking Title from Keyref</titlealt>
-<titlealt title-role="navigation">Navigation Title from Keyref</titlealt>
-```
-
-That is, the "local" alternative titles come before those pulled from the key reference. In cases where only a single alternative title of a given role can be used, the first takes precedence, so the `navigation` title from the key reference has no effect.
+An alternative title that explicitly specifies the required role takes precedence over a fallback title, even if the fallback title comes earlier in the combined alternative titles. exampleFor example, a navigation title in the topic takes precedence over a linking title in the map when determining a title for navigation.
 
 **Parent topic:**[Alternative titles](../../archSpec/base/alternative-title-overview.md)
 

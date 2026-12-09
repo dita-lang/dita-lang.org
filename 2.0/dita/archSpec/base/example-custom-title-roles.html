@@ -1,0 +1,48 @@
+---
+layout: base.njk
+title: 'Example: Custom title roles'
+description: 'A content architect can define specializations of the titlealt element with default title roles. These specializations enable authors to specify custom alternative titles without specifying roles explicitly on the title-role attribute.'
+index: '../../toc.html'
+notices: '../../resources/oasis-notices.html'
+commit: 'e461074aca52cb13a360a95cd02c6bb0d5e8dec5'
+repository: 'oasis-tcs/dita'
+classes: ''
+---
+
+<nav class="toc" role="toc"><ul><li><a href="../../introduction/dita-release-overview.html">Introduction</a></li><li><a href="../../archSpec/base/dita-terminology.html">DITA terminology, notation, and conventions</a></li><li><a href="../../archSpec/base/introduction-to-dita.html">Overview of DITA</a></li><li><a href="../../archSpec/base/accessibility-and-translation.html">Accessibility and translation</a></li><li><a href="../../archSpec/base/dita-maps.html">Organizing DITA content with maps</a></li><li><a href="../../archSpec/base/ditaaddressing.html">DITA addressing</a></li><li><a href="../../archSpec/base/ditaprocessing.html">DITA processing</a><ul class="nav nav-list"><li><a href="../../archSpec/base/indexes.html">Indexes</a></li><li><a href="../../archSpec/base/conref.html">Content reference (conref)</a></li><li><a href="../../archSpec/base/condproc.html">Conditional processing</a></li><li><a href="../../archSpec/base/branch-filtering.html">Branch filtering</a></li><li><a href="../../archSpec/base/map-cascading.html">Metadata cascading</a></li><li><a href="../../archSpec/base/chunking.html">Chunking</a></li><li><a href="../../archSpec/base/alternative-title-overview.html">Alternative titles</a><ul class="nav nav-list"><li><a href="../../archSpec/base/alternative-titles.html">Processing alternative titles</a></li><li><a href="../../archSpec/base/examples-alternative-title-processing.html">Examples of alternative-title processing</a><ul class="nav nav-list"><li><a href="../../archSpec/base/example-navigation-titles-and-precedence.html">Example: Navigation titles and precedence</a></li><li><a href="../../archSpec/base/example-reconciling-map-and-topic-alternative-titles.html">Example: Reconciling map and topic alternative titles</a></li><li><a href="../../archSpec/base/example-key-references-and-alternative-titles.html">Example: Key references and alternative titles</a></li><li class="active"><a href="../../archSpec/base/example-custom-title-roles.html">Example: Custom title roles</a></li></ul></li></ul></li><li><a href="../../archSpec/base/sort-as-processing.html">Sorting</a></li><li><a href="../../archSpec/base/determining-effective-attribute-values.html">Determining effective attribute values in DITA maps</a></li></ul></li><li><a href="../../archSpec/base/configuration-specialization-and-constraints.html">Configuration and specialization</a></li><li><a href="../../langRef/langRef-base.html">Element reference</a></li><li><a href="../../conformance/conformance.html">Conformance</a></li><li><a href="../../acknowledgments/acknowledgments.html">Acknowledgments</a></li><li><a href="../../non-normative/aggregated-RFC-2119-statements.html">Aggregated RFC-2119 statements</a></li><li><a href="../../archSpec/base/coding-requirements.html">Coding practices for DITA grammar files</a></li><li><a href="../../non-normative/developing-constraint-and-expansion-modules.html">Constraint modules</a></li><li><a href="../../non-normative/expansion-modules.html">Expansion modules</a></li><li><a href="../../non-normative/elementsMerged.html">Element-by-element recommendations for translators</a></li><li><a href="../../non-normative/formatting-expectations.html">Formatting expectations</a></li><li><a href="../../non-normative/migrating-to-dita-2.0.html">Migrating to DITA 2.0</a></li><li><a href="../../non-normative/basedoctypes.html">OASIS grammar files</a></li><li><a href="../../non-normative/interoperability-considerations.html">Processing interoperability considerations</a></li><li><a href="../../non-normative/revision-history.html">Revision history</a></li></ul></nav><main role="main" class="non-normative"><article role="article" aria-labelledby="ariaid-title1">
+    <h1 class="title topictitle1" id="ariaid-title1">Example: Custom title roles</h1>
+    
+    <div class="body conbody"><p class="non-normative-label">This section is non-normative.</p><p class="shortdesc">A content architect can define specializations of the
+            <code class="keyword markupname xmlelement">&lt;titlealt&gt;</code> element with default title roles. These
+        specializations enable authors to specify custom alternative titles without specifying roles
+        explicitly on the <code class="keyword markupname xmlatt">@title-role</code> attribute.</p>
+        <p class="p">In the following scenario, assume that a processor recognizes the custom roles
+                <span class="keyword">window</span> and <span class="keyword">breadcrumb</span>.</p>
+        <div class="p">In order to improve the authoring experience, a content architect creates a domain
+            specialization that includes specialized <code class="keyword markupname xmlelement">&lt;titlealt&gt;</code> elements
+            called <code class="keyword markupname xmlelement">&lt;windowtitle&gt;</code> and
+            <code class="keyword markupname xmlelement">&lt;breadcrumbtitle&gt;</code>. These elements specify default
+                <code class="keyword markupname xmlatt">@title-role</code> values of <span class="keyword">window</span> and
+                <span class="keyword">breadcrumb</span>, respectively. This allows authors to create titles
+            with the new roles without also setting an explicit <code class="keyword markupname xmlatt">@title-role</code>
+            attribute. Content using this domain would look like the
+            following:<pre class="pre codeblock"><code>&lt;topic id="topic167"&gt;
+  &lt;title&gt;Doing the Thing in the Place where the Stuff Is&lt;/title&gt;
+  &lt;prolog&gt;
+    &lt;windowtitle&gt;Doing Things&lt;/windowtitle&gt;
+    &lt;breadcrumbtitle&gt;Things&lt;/breadcrumbtitle&gt;
+  &lt;/prolog&gt;
+  &lt;!-- ... --&gt;
+&lt;/topic&gt;</code></pre></div>
+        <div class="p">The content architect could also incorporate this domain into their map document type
+            shell, enabling map authors to override the values in topics. For
+            example:<pre class="pre codeblock"><code>&lt;topicref href="topic167.dita"&gt;
+  &lt;topicmeta&gt;
+    &lt;breadcrumbtitle&gt;Thing Doing&lt;/breadcrumbtitle&gt;
+  &lt;/topicmeta&gt;
+&lt;/topicref&gt;</code></pre></div>
+        <p class="p">For the map reference shown above, <q class="q">Thing Doing</q> takes precedence over <q class="q">Things</q>
+            for the <span class="keyword">breadcrumb</span> role. The <span class="keyword">window</span> title remains
+                <q class="q">Doing Things</q>.</p>
+    </div>
+<nav role="navigation" class="related-links"><div class="familylinks"><div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-alternative-title-processing.html" title="These examples illustrate how processors combine alternative titles from maps, topics, and key definitions, select titles by role, and apply fallback titles.">Examples of alternative-title processing</a></div></div></nav><aside class="section-toc" role="aside"></aside></article></main>

@@ -18,7 +18,7 @@ Map authors use titles to label maps and map structures. Some of these titles ar
 
 -   **`<titlealt>` within the `<topicmeta>` element**
 
-    Alternative titles can appear inside of `<topicmeta>` for both `<map>`, `<topicref>`, and some relationship table elements. The behavior of alternative titles is governed by the rules laid out in [titlealt](../../langRef/base/titlealt.md). Exceptions to this processing for the `<topicgroup>` element are specified in [topicgroup](../../langRef/base/topicgroup.md).
+    Alternative titles can appear inside of `<topicmeta>` for both `<map>`, `<topicref>`, and some relationship table elements. Alternative-title roles are defined in [titlealt](../../langRef/base/titlealt.md). Rules for combining and selecting alternative titles are described in [Processing alternative titles](alternative-titles.md). Exceptions to this processing for the `<topicgroup>` element are specified in [topicgroup](../../langRef/base/topicgroup.md).
 
 -   **`<title>` within `<reltable>`**
 
@@ -34,5 +34,5 @@ Map authors use titles to label maps and map structures. Some of these titles ar
 **Related information**  
 
 
-[Using alternative titles](../../archSpec/base/alternative-titles.md)
+[Processing alternative titles](../../archSpec/base/alternative-titles.md)
 

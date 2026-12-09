@@ -1,0 +1,47 @@
+---
+layout: base.njk
+title: 'Example: Reconciling map and topic alternative titles'
+description: 'Alternative titles from a topic reference take precedence over alternative titles in the referenced topic for the same role. Other roles specified by the topic are preserved.'
+index: '../../toc.html'
+notices: '../../resources/oasis-notices.html'
+commit: 'e461074aca52cb13a360a95cd02c6bb0d5e8dec5'
+repository: 'oasis-tcs/dita'
+classes: ''
+---
+
+<nav class="toc" role="toc"><ul><li><a href="../../introduction/dita-release-overview.html">Introduction</a></li><li><a href="../../archSpec/base/dita-terminology.html">DITA terminology, notation, and conventions</a></li><li><a href="../../archSpec/base/introduction-to-dita.html">Overview of DITA</a></li><li><a href="../../archSpec/base/accessibility-and-translation.html">Accessibility and translation</a></li><li><a href="../../archSpec/base/dita-maps.html">Organizing DITA content with maps</a></li><li><a href="../../archSpec/base/ditaaddressing.html">DITA addressing</a></li><li><a href="../../archSpec/base/ditaprocessing.html">DITA processing</a><ul class="nav nav-list"><li><a href="../../archSpec/base/indexes.html">Indexes</a></li><li><a href="../../archSpec/base/conref.html">Content reference (conref)</a></li><li><a href="../../archSpec/base/condproc.html">Conditional processing</a></li><li><a href="../../archSpec/base/branch-filtering.html">Branch filtering</a></li><li><a href="../../archSpec/base/map-cascading.html">Metadata cascading</a></li><li><a href="../../archSpec/base/chunking.html">Chunking</a></li><li><a href="../../archSpec/base/alternative-title-overview.html">Alternative titles</a><ul class="nav nav-list"><li><a href="../../archSpec/base/alternative-titles.html">Processing alternative titles</a></li><li><a href="../../archSpec/base/examples-alternative-title-processing.html">Examples of alternative-title processing</a><ul class="nav nav-list"><li><a href="../../archSpec/base/example-navigation-titles-and-precedence.html">Example: Navigation titles and precedence</a></li><li class="active"><a href="../../archSpec/base/example-reconciling-map-and-topic-alternative-titles.html">Example: Reconciling map and topic alternative titles</a></li><li><a href="../../archSpec/base/example-key-references-and-alternative-titles.html">Example: Key references and alternative titles</a></li><li><a href="../../archSpec/base/example-custom-title-roles.html">Example: Custom title roles</a></li></ul></li></ul></li><li><a href="../../archSpec/base/sort-as-processing.html">Sorting</a></li><li><a href="../../archSpec/base/determining-effective-attribute-values.html">Determining effective attribute values in DITA maps</a></li></ul></li><li><a href="../../archSpec/base/configuration-specialization-and-constraints.html">Configuration and specialization</a></li><li><a href="../../langRef/langRef-base.html">Element reference</a></li><li><a href="../../conformance/conformance.html">Conformance</a></li><li><a href="../../acknowledgments/acknowledgments.html">Acknowledgments</a></li><li><a href="../../non-normative/aggregated-RFC-2119-statements.html">Aggregated RFC-2119 statements</a></li><li><a href="../../archSpec/base/coding-requirements.html">Coding practices for DITA grammar files</a></li><li><a href="../../non-normative/developing-constraint-and-expansion-modules.html">Constraint modules</a></li><li><a href="../../non-normative/expansion-modules.html">Expansion modules</a></li><li><a href="../../non-normative/elementsMerged.html">Element-by-element recommendations for translators</a></li><li><a href="../../non-normative/formatting-expectations.html">Formatting expectations</a></li><li><a href="../../non-normative/migrating-to-dita-2.0.html">Migrating to DITA 2.0</a></li><li><a href="../../non-normative/basedoctypes.html">OASIS grammar files</a></li><li><a href="../../non-normative/interoperability-considerations.html">Processing interoperability considerations</a></li><li><a href="../../non-normative/revision-history.html">Revision history</a></li></ul></nav><main role="main" class="non-normative"><article role="article" aria-labelledby="ariaid-title1">
+    <h1 class="title topictitle1" id="ariaid-title1">Example: Reconciling map and topic alternative titles</h1>
+    
+    <div class="body conbody"><p class="non-normative-label">This section is non-normative.</p><p class="shortdesc">Alternative titles from a topic reference take precedence over alternative titles in the
+        referenced topic for the same role. Other roles specified by the topic are preserved.</p>
+        <p class="p">In this scenario, the topic reference makes use of custom title roles that are recognized
+            by the processor.</p>
+        <p class="p">A <code class="keyword markupname xmlelement">&lt;topicref&gt;</code> contains the following titles:</p>
+        <pre class="pre codeblock"><code>&lt;topicref href="topic.dita"&gt;
+  &lt;topicmeta&gt;
+    &lt;titlealt title-role="breadcrumbTitle"&gt;Doin' Stuff&lt;/titlealt&gt;
+    &lt;titlealt title-role="longTitle"&gt;That thing you do when there's stuff that needs doing.&lt;/titlealt&gt;
+  &lt;/topicmeta&gt;
+&lt;/topicref&gt;</code></pre>
+        <p class="p">The referenced topic has the following prolog:</p>
+        <pre class="pre codeblock"><code>&lt;prolog&gt;
+  &lt;titlealt title-role="subtitle"&gt;Doing Stuff&lt;/titlealt&gt;
+  &lt;titlealt title-role="breadcrumbTitle flipbookTitle"&gt;Stuff&lt;/titlealt&gt;
+&lt;/prolog&gt;</code></pre>
+        <div class="p">During processing, the two sets of alternative titles are merged, with the map's elements
+            takig priority. The merged result could be expressed as
+            follows:<pre class="pre codeblock"><code>&lt;titlealt title-role="breadcrumbTitle"&gt;Doin' Stuff&lt;/titlealt&gt;
+&lt;titlealt title-role="longTitle"&gt;That thing you do when there's stuff that needs doing.&lt;/titlealt&gt;
+&lt;titlealt title-role="subtitle"&gt;Doing Stuff&lt;/titlealt&gt;
+&lt;titlealt title-role="breadcrumbTitle flipbookTitle"&gt;Stuff&lt;/titlealt&gt;</code></pre></div>
+        <p class="p">Note that title role of <span class="keyword">breadcrumbTitle</span> is specified in both the map
+            and the topic, and the map's value takes precedence. However, that same alternative
+            title in the topic specifies an additional role of <span class="keyword">flipbookTitle</span>,
+            which is not overridden by the map, and remains the effective title for that role.</p>
+        <div class="p">The equivalent merged alternative titles, with duplicates removed, would look as
+            follows:<pre class="pre codeblock"><code>&lt;titlealt title-role="breadcrumbTitle"&gt;Doin' Stuff&lt;/titlealt&gt;
+&lt;titlealt title-role="longTitle"&gt;That thing you do when there's stuff that needs doing.&lt;/titlealt&gt;
+&lt;titlealt title-role="subtitle"&gt;Doing Stuff&lt;/titlealt&gt;
+&lt;titlealt title-role="flipbookTitle"&gt;Stuff&lt;/titlealt&gt;</code></pre></div>
+    </div>
+<nav role="navigation" class="related-links"><div class="familylinks"><div class="parentlink"><strong>Parent topic:</strong> <a class="link" href="../../archSpec/base/examples-alternative-title-processing.html" title="These examples illustrate how processors combine alternative titles from maps, topics, and key definitions, select titles by role, and apply fallback titles.">Examples of alternative-title processing</a></div></div></nav><aside class="section-toc" role="aside"></aside></article></main>
