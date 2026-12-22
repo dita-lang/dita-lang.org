@@ -11,7 +11,7 @@ runs:
       with:
         path: |
           dita-ot-${{ env.DITA_OT_VERSION }}.zip
-        key: ${{ runner.os }}-${{ env.DITA_OT_VERSION }}
+        key: ${{ runner.os }}-${{ env.DITA_OT_VERSION }}-${{ env.LWDITA_VERSION }}
     - name: Set up DITA-OT
       shell: bash
       run: |
@@ -26,5 +26,7 @@ runs:
     - name: Install plug-ins
       shell: bash
       run: |
+        $DITA_HOME/bin/dita uninstall org.lwdita
+        $DITA_HOME/bin/dita install org.lwdita@${{ env.LWDITA_VERSION }}
         cp -r dita-lang/_plugin $DITA_HOME/plugins/org.dita-ot.html
         $DITA_HOME/bin/dita install
